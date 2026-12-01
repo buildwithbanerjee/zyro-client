@@ -15,5 +15,9 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;color:var(--mut);fon
 /* Shared page refinements */
 .page-hero .wrap:before{content:"ZYRO / CLIENT";display:block;color:var(--cy);font:700 10px Inter;letter-spacing:.22em;margin-bottom:18px;opacity:.85}.page-hero .hero-actions{margin-top:26px}.content>.wrap>.panel{max-width:850px}.legal .note{margin-top:0}
 
-/* Mobile hero cleanup: the wide desktop artwork contains a cropped edge element on narrow screens. */
-@media(max-width:640px){.hero-art{display:none}.hero-grid{gap:0}.hero-copy{max-width:100%}.status{margin-bottom:22px}.hero h1{max-width:11ch}.hero-actions .button{flex:1 1 100%}}
+/* Original Zyro hero illustration sizing and responsive layout */
+.hero-art{min-height:360px;overflow:visible}
+.hero-art:before{width:82%;background:rgba(0,123,255,.2);filter:blur(75px)}
+.hero-art img{width:100%;max-width:560px;margin:0;filter:drop-shadow(0 22px 55px rgba(0,120,255,.22))}
+@media(max-width:900px){.hero-art{order:0;min-height:260px}.hero-art img{max-width:470px}}
+@media(max-width:640px){.hero-art{display:flex;min-height:190px;margin-bottom:12px}.hero-art img{max-width:340px}.hero-grid{gap:0}.hero-copy{max-width:100%}.status{margin-bottom:22px}.hero h1{max-width:11ch}.hero-actions .button{flex:1 1 100%}}
