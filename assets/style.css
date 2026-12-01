@@ -23,27 +23,32 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;color:var(--mut);fon
 @media(max-width:640px){.hero-art{display:flex;min-height:190px;margin-bottom:12px}.hero-art img{max-width:340px}.hero-grid{gap:0}.hero-copy{max-width:100%}.status{margin-bottom:22px}.hero h1{max-width:11ch}.hero-actions .button{flex:1 1 100%}}
 
 
-/* Hero artwork: make the uploaded scene fill the visual column, not sit as a thumbnail. */
-.hero-art{
- position:relative;
- width:100%;
- min-width:0;
- min-height:430px;
- aspect-ratio:auto;
- background-image:url("/assets/brand/hero-background.png");
- background-position:center;
+
+/* Full-bleed hero scene: artwork belongs to the entire hero section, never a separate image tile. */
+.hero{
+ background-image:
+  linear-gradient(90deg,rgba(3,5,13,.98) 0%,rgba(3,5,13,.88) 35%,rgba(3,5,13,.35) 100%),
+  url("/assets/brand/hero-background.png");
  background-size:cover;
+ background-position:center right;
  background-repeat:no-repeat;
- overflow:hidden;
- border-radius:4px;
 }
-.hero-art:before{content:none}
-.hero-art img{display:none}
+.hero-art{display:none!important}
 @media(max-width:900px){
- .hero-grid{grid-template-columns:1fr}
- .hero-art{order:0;width:100%;min-height:0;aspect-ratio:16/9;background-size:cover;margin:0 auto 24px}
+ .hero{
+  background-image:
+   linear-gradient(180deg,rgba(3,5,13,.62) 0%,rgba(3,5,13,.84) 44%,rgba(3,5,13,.98) 100%),
+   url("/assets/brand/hero-background.png");
+  background-position:center top;
+  background-size:auto 100%,cover;
+ }
 }
 @media(max-width:640px){
- .hero-art{width:100%;min-height:0;aspect-ratio:16/9;margin:0 auto 18px;background-position:center}
- .hero{padding-top:34px}
+ .hero{
+  background-image:
+   linear-gradient(180deg,rgba(3,5,13,.72) 0%,rgba(3,5,13,.86) 42%,rgba(3,5,13,.98) 100%),
+   url("/assets/brand/hero-background.png");
+  background-position:center top;
+  background-size:auto 100%,auto 100%;
+ }
 }
