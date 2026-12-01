@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://zyro-client.pages.dev/sitemap.xml
