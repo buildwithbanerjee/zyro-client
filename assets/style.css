@@ -14,3 +14,6 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;color:var(--mut);fon
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* Shared page refinements */
 .page-hero .wrap:before{content:"ZYRO / CLIENT";display:block;color:var(--cy);font:700 10px Inter;letter-spacing:.22em;margin-bottom:18px;opacity:.85}.page-hero .hero-actions{margin-top:26px}.content>.wrap>.panel{max-width:850px}.legal .note{margin-top:0}
+
+/* Mobile hero cleanup: the wide desktop artwork contains a cropped edge element on narrow screens. */
+@media(max-width:640px){.hero-art{display:none}.hero-grid{gap:0}.hero-copy{max-width:100%}.status{margin-bottom:22px}.hero h1{max-width:11ch}.hero-actions .button{flex:1 1 100%}}
