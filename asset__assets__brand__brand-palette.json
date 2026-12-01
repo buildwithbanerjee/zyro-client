@@ -1,0 +1,17 @@
+{
+  "brand": "Zyro Client",
+  "tagline": "Built for speed. Made to play.",
+  "colors": {
+    "midnight": "#03050D",
+    "deep_navy": "#050B1B",
+    "electric_cyan": "#00C9F2",
+    "bright_blue": "#087BFF",
+    "royal_blue": "#0752D8",
+    "white": "#F5F7FA",
+    "muted_gray": "#A8AFBE"
+  },
+  "notes": [
+    "Palette values are visual estimates sampled from the supplied raster artwork.",
+    "The supplied logo and banner are flattened raster images. Transparent PNGs are extracted cutouts, not original vector artwork."
+  ]
+}
