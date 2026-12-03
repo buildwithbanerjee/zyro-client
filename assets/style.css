@@ -228,3 +228,7 @@ body.page-enter{animation:page-enter .32s var(--ease) both}
 .lost-panel a:hover,.lost-panel a:focus-visible{background:rgba(0,201,242,.08);transform:translateX(3px)}
 @media(max-width:640px){.media-grid,.status-grid,.platform-grid{grid-template-columns:1fr}.media-asset img{height:145px}.about-statement{padding:24px 20px}.lost .wrap{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.lost-num::after{animation:none;opacity:0}}
+
+/* Search empty-state selector and final focus visibility */
+#faq-no-results{padding:22px;border:1px dashed var(--line);color:var(--mut)}
+[hidden]{display:none!important}

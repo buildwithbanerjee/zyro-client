@@ -10,8 +10,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mobile.classList.contains('open')){setMenu(false);menu.focus();}});
   document.addEventListener('click',event=>{if(mobile.classList.contains('open')&&!mobile.contains(event.target)&&!menu.contains(event.target))setMenu(false);});
  }
- const path=location.pathname.replace(/\/+$/,'')||'/';
- document.querySelectorAll('[data-route]').forEach(a=>{if(a.getAttribute('data-route')===path)a.setAttribute('aria-current','page')});
+ const normalizePath=value=>value.replace(/\/+$/,'')||'/';
+ const path=normalizePath(location.pathname);
+ document.querySelectorAll('[data-route]').forEach(a=>{if(normalizePath(a.getAttribute('data-route')||'/')===path)a.setAttribute('aria-current','page')});
  const status=(form,message,error=false)=>{const el=form.querySelector('.form-status');if(el){el.textContent=message;el.classList.toggle('error',error)}};
  const send=async(form,url)=>{const button=form.querySelector('button[type=submit]');button.disabled=true;const old=button.textContent;button.textContent='Sending…';try{const data=Object.fromEntries(new FormData(form).entries());const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const body=await res.json();if(!res.ok)throw new Error(body.error||'Something went wrong. Please try again.');status(form,body.message||'Thanks. Your submission has been saved.');form.reset()}catch(e){status(form,e.message||'Could not submit. Please try again.',true)}finally{button.disabled=false;button.textContent=old}};
  const signup=document.querySelector('#early-access-form');if(signup)signup.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(signup);if(!data.get('consent')){status(signup,'Please confirm the consent checkbox.',true);return}send(signup,'/api/signup')});
