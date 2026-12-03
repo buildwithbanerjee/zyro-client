@@ -13,3 +13,20 @@ document.addEventListener('DOMContentLoaded',()=>{
  track('page_view');
  document.addEventListener('click',e=>{const link=e.target.closest('a');if(!link)return;const href=link.getAttribute('href')||'';if(link.hasAttribute('data-track-download')||/\.(exe|msi|zip|tar\.gz|AppImage|deb|rpm)(\?|$)/i.test(href)||/download/i.test(href)){track('download_click',href.slice(0,250))}});
 });
+
+
+/* Precision Neo-Futurism: progressive enhancement only. */
+document.addEventListener('DOMContentLoaded',()=>{
+ const progress=document.createElement('div');progress.className='reading-progress';progress.setAttribute('aria-hidden','true');progress.innerHTML='<span></span>';document.body.prepend(progress);
+ const fill=progress.firstElementChild;let ticking=false;
+ const updateProgress=()=>{const root=document.documentElement,max=root.scrollHeight-root.clientHeight;fill.style.width=(max>0?Math.min(100,Math.max(0,root.scrollTop/max*100)):0)+'%';ticking=false};
+ window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateProgress);ticking=true}},{passive:true});window.addEventListener('resize',updateProgress,{passive:true});updateProgress();
+ document.body.classList.add('page-enter');
+ if('IntersectionObserver'in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');reveal.unobserve(entry.target)}}),{threshold:.08});
+  document.querySelectorAll('.split,.feature,.panel,.roadmap-item,.community-card,.early-access-in,.home-showcase,.philosophy,.timeline-section,.capability').forEach(el=>{el.classList.add('js-reveal');reveal.observe(el)});
+ }
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;const url=new URL(link.href,location.href);if(url.origin!==location.origin||url.pathname===location.pathname||url.hash||/^mailto:|^tel:/.test(link.href))return;document.body.classList.add('page-leave')});
+ }
+});
