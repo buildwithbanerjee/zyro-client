@@ -282,3 +282,27 @@ body.page-enter{animation:page-enter .32s var(--ease) both}
 
 /* Avoid duplicate chat surfaces if a legacy injected assistant is present. */
 .ai-launcher,.ai-panel{display:none!important}
+
+/* Zyro Dock: floating application-style navigation */
+header .navlinks,header .navcta,header .menu,header .mobile-nav{display:none!important}
+header .nav{justify-content:flex-start}
+#zyro-dock{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:85;font-family:Inter,system-ui,sans-serif;color:#eaf0f7;pointer-events:none}
+.zd-trigger{pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;width:54px;min-height:174px;padding:15px 8px;background:linear-gradient(180deg,#111c29,#07101a);border:1px solid rgba(0,201,242,.38);border-right:0;box-shadow:0 12px 40px rgba(0,0,0,.5);color:#eaf0f7;cursor:pointer}
+.zd-z{display:grid;place-items:center;width:31px;height:31px;background:#071d2a;border:1px solid rgba(0,201,242,.55);color:#00c9f2;font:italic 800 23px "Exo 2",sans-serif}
+.zd-trigger-copy{writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;font-weight:800;letter-spacing:.22em;color:#9eb3c7}
+.zd-trigger-arrow{font-size:17px;color:#00c9f2;line-height:1}
+.zd-panel{pointer-events:auto;position:absolute;right:0;top:50%;transform:translate(18px,-50%);width:310px;max-height:min(78vh,760px);display:flex;flex-direction:column;background:rgba(5,10,18,.98);border:1px solid rgba(0,201,242,.36);box-shadow:0 24px 90px rgba(0,0,0,.72);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;backdrop-filter:blur(16px)}
+#zyro-dock.is-open .zd-panel{opacity:1;visibility:visible;transform:translate(-66px,-50%)}
+#zyro-dock.is-open .zd-trigger{opacity:.35}
+.zd-head{display:flex;align-items:center;justify-content:space-between;padding:17px 18px 14px;border-bottom:1px solid rgba(150,180,210,.14);background:#0b1420}
+.zd-head>div{display:grid;gap:5px}.zd-overline{font-size:8px;letter-spacing:.2em;color:#00c9f2;font-weight:800}.zd-head strong{font:italic 800 24px "Exo 2",sans-serif;text-transform:uppercase}
+.zd-close{border:1px solid rgba(150,180,210,.2);background:transparent;color:#b9c9d8;width:30px;height:30px;font-size:20px;cursor:pointer}
+.zd-links{padding:12px 13px 15px;overflow:auto;overscroll-behavior:contain}
+.zd-group{padding:8px 0 11px}.zd-group+.zd-group{border-top:1px solid rgba(150,180,210,.1)}
+.zd-group-title{display:block;padding:0 7px 8px;color:#657c92;font-size:8px;font-weight:800;letter-spacing:.2em}
+.zd-link{display:flex;align-items:center;gap:11px;min-height:36px;padding:7px 9px;color:#aebdcb;text-decoration:none;border:1px solid transparent;font-size:11px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.zd-link svg{width:15px;height:15px;flex:none;color:#7d9ab1}.zd-link:hover,.zd-link:focus-visible{background:#0d1e2d;border-color:rgba(0,201,242,.22);color:#f2f8fc}.zd-link.is-current{background:linear-gradient(90deg,rgba(0,201,242,.13),rgba(0,201,242,.025));border-left:2px solid #00c9f2;color:#fff}.zd-link.is-current svg{color:#00c9f2}.zd-link-arrow{margin-left:auto;color:#526a80;font-size:10px;opacity:0}.zd-link:hover .zd-link-arrow{opacity:1}
+.zd-footer{display:flex;justify-content:space-between;gap:8px;padding:11px 16px;border-top:1px solid rgba(150,180,210,.13);color:#61778d;font-size:7px;font-weight:800;letter-spacing:.12em}.zd-footer span:first-child{display:flex;align-items:center;gap:7px}.zd-footer i{width:6px;height:6px;border-radius:50%;background:#00d5a0;box-shadow:0 0 8px #00d5a0}
+.zd-trigger:focus-visible,.zd-close:focus-visible,.zd-link:focus-visible{outline:2px solid #00c9f2;outline-offset:3px}
+@media(max-width:640px){#zyro-dock{top:46%;right:0}.zd-trigger{width:43px;min-height:145px;padding:12px 6px;gap:9px}.zd-z{width:27px;height:27px;font-size:20px}.zd-trigger-copy{font-size:7px}.zd-panel{width:min(310px,calc(100vw - 54px));max-height:calc(100dvh - 90px)}#zyro-dock.is-open .zd-panel{transform:translate(-52px,-50%)}.zd-link{min-height:35px}}
+@media(prefers-reduced-motion:reduce){.zd-panel,.zd-link{transition:none}}
