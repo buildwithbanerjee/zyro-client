@@ -1,7 +1,15 @@
 
 document.addEventListener('DOMContentLoaded',()=>{
  const menu=document.querySelector('.menu'), mobile=document.querySelector('.mobile-nav');
- if(menu&&mobile){menu.addEventListener('click',()=>{const open=mobile.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});}
+ if(menu&&mobile){
+  const setMenu=(open)=>{mobile.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close':'Menu';};
+  menu.setAttribute('aria-controls','site-mobile-nav');
+  mobile.id='site-mobile-nav';
+  menu.addEventListener('click',()=>setMenu(!mobile.classList.contains('open')));
+  mobile.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mobile.classList.contains('open')){setMenu(false);menu.focus();}});
+  document.addEventListener('click',event=>{if(mobile.classList.contains('open')&&!mobile.contains(event.target)&&!menu.contains(event.target))setMenu(false);});
+ }
  const path=location.pathname.replace(/\/+$/,'')||'/';
  document.querySelectorAll('[data-route]').forEach(a=>{if(a.getAttribute('data-route')===path)a.setAttribute('aria-current','page')});
  const status=(form,message,error=false)=>{const el=form.querySelector('.form-status');if(el){el.textContent=message;el.classList.toggle('error',error)}};
