@@ -155,3 +155,34 @@ body.page-enter{animation:page-enter .32s var(--ease) both}
 @media(max-width:760px){.home-showcase-head,.timeline-head{display:block}.home-showcase-head p,.timeline-head p{margin-top:14px}.philosophy-grid{grid-template-columns:1fr;gap:24px}.capability-grid{grid-template-columns:1fr 1fr}.home-timeline{grid-template-columns:1fr 1fr;row-gap:25px}.spec-strip{grid-template-columns:1fr 1fr}.spec-cell:nth-child(2){border-right:0}.spec-cell:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media(max-width:520px){.launcher-window{grid-template-columns:88px 1fr;min-height:275px}.launcher-rail{padding:15px 8px}.launcher-rail strong{font-size:14px}.launcher-main{padding:18px 12px}.launcher-concept{padding:8px}.launcher-concept:before{right:15px;top:17px;font-size:7px}.launcher-world{min-height:112px;padding:14px}.launcher-bottom{align-items:flex-start;flex-direction:column}.capability-grid{grid-template-columns:1fr}.capability{min-height:0}.home-timeline{grid-template-columns:1fr 1fr}.spec-cell{padding:15px 12px}.spec-cell strong{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.js-reveal{opacity:1;transform:none;transition:none}body.page-enter{animation:none}}
+
+/* Editorial content systems */
+.feature-deep-dive{margin-top:64px;padding-top:34px;border-top:1px solid var(--line)}
+.feature-deep-dive h2{font:italic 800 clamp(26px,4vw,40px)/1.05 var(--disp);text-transform:uppercase;margin:14px 0 25px}
+.architecture-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:12px;align-items:center}
+.architecture-flow>div{min-height:126px;padding:17px;border:1px solid var(--line);background:#080e17;display:flex;flex-direction:column;justify-content:space-between}
+.architecture-flow small{font:700 9px Inter;letter-spacing:.15em;color:var(--electric)}
+.architecture-flow strong{font:italic 800 17px var(--disp);text-transform:uppercase}
+.architecture-flow span{font-size:10px;color:var(--mut)}
+.architecture-flow>b{color:var(--electric);font-weight:400}
+.principle-table{border-top:1px solid var(--line)}
+.principle-row{display:grid;grid-template-columns:.8fr 1fr 1.5fr;gap:20px;padding:16px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mut)}
+.principle-row strong{color:#eaf0f7}.principle-head{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:var(--electric);font-weight:700}
+.roadmap-legend{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 18px;color:var(--mut);font-size:11px}
+.roadmap-legend span{display:flex;align-items:center;gap:8px}
+.legend-dot{width:7px;height:7px;border-radius:50%;background:#7f91a4}.legend-dot.active{background:var(--electric)}.legend-dot.planned{background:#8c9aff}.legend-dot.done{background:#6fe3a5}
+.roadmap{position:relative;border-left:1px solid rgba(0,201,242,.25);padding-left:16px}
+.roadmap-item{position:relative;background:linear-gradient(90deg,rgba(16,23,34,.75),rgba(8,14,23,.5));border:1px solid rgba(137,174,220,.12);margin-bottom:9px}
+.roadmap-item:before{content:"";position:absolute;width:7px;height:7px;left:-21px;top:27px;background:var(--electric);transform:rotate(45deg)}
+.roadmap-categories{display:flex;gap:8px;flex-wrap:wrap;margin-top:25px}
+.roadmap-categories a{padding:8px 11px;border:1px solid var(--line);color:#b5c4d4;font:700 9px Inter;letter-spacing:.1em}
+.changelog-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.changelog-tools label{font-size:11px;color:var(--mut)}
+.changelog-tools select,.faq-search input{background:#080e17;border:1px solid var(--line);color:#fff;padding:11px 13px;border-radius:3px;font:13px Inter}
+.changelog-tools .tag{margin-left:auto}
+.changelog-empty{padding:24px;border:1px dashed var(--line);color:var(--mut);font-size:13px}
+.faq-search{max-width:620px;margin:0 0 22px;padding:20px;border:1px solid var(--line);background:#080e17}
+.faq-search label{display:block;color:var(--electric);font:700 10px Inter;letter-spacing:.15em;text-transform:uppercase;margin-bottom:9px}
+.faq-search input{width:100%}.faq-search p{margin:8px 0 0;color:var(--mut);font-size:10px}
+.faq-no-results{padding:22px;border:1px dashed var(--line);color:var(--mut)}
+@media(max-width:700px){.architecture-flow{grid-template-columns:1fr 1fr}.architecture-flow>b{display:none}.principle-row{grid-template-columns:1fr;gap:4px}.principle-head{display:none}}

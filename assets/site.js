@@ -30,3 +30,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;const url=new URL(link.href,location.href);if(url.origin!==location.origin||url.pathname===location.pathname||url.hash||/^mailto:|^tel:/.test(link.href))return;document.body.classList.add('page-leave')});
  }
 });
+
+/* Search and filter controls for editorial pages. */
+document.addEventListener('DOMContentLoaded',()=>{
+ const search=document.querySelector('#faq-search');
+ if(search){const items=[...document.querySelectorAll('.faq details')],count=document.querySelector('#faq-count'),empty=document.querySelector('#faq-no-results');const run=()=>{const q=search.value.trim().toLowerCase();let visible=0;items.forEach(item=>{const show=!q||item.textContent.toLowerCase().includes(q);item.hidden=!show;if(show)visible++});if(count)count.textContent=visible+' of '+items.length+' questions';if(empty)empty.hidden=visible!==0};search.addEventListener('input',run);run()}
+ const filter=document.querySelector('#change-filter');if(filter){const entries=[...document.querySelectorAll('.changelog-entry')],empty=document.querySelector('#changelog-empty');const run=()=>{let n=0;entries.forEach(entry=>{const show=filter.value==='all'||entry.dataset.category===filter.value;entry.hidden=!show;if(show)n++});if(empty)empty.hidden=n!==0};filter.addEventListener('change',run);run()}
+});
