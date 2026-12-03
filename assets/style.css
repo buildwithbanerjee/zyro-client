@@ -236,3 +236,5 @@ body.page-enter{animation:page-enter .32s var(--ease) both}
 /* Zyro line-icon language */
 .zyro-icon{width:15px;height:15px;flex:none;fill:none;stroke:var(--electric);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
 .strip-inner .zyro-icon{margin-right:1px}
+
+.roadmap-item[id]{scroll-margin-top:112px}
