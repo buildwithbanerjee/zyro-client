@@ -7,8 +7,14 @@
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-asset__assets__style.css
+/assets/brand/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/icons.svg
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/style.css
   Cache-Control: public, max-age=86400
 
-asset__assets__site.js
+/assets/site.js
   Cache-Control: public, max-age=86400
