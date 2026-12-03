@@ -12,7 +12,7 @@ export async function onRequestPost({request,env}){
   const history=Array.isArray(data.history)?data.history.slice(-5).filter(x=>(x.role==="user"||x.role==="assistant")&&typeof x.content==="string").map(x=>({role:x.role,content:x.content.slice(0,700)})):[];
   const contextText=[...history.map(x=>x.content),message].join(" ").toLowerCase();
   const directRelevant=scopeTerms.some(term=>message.toLowerCase().includes(term));
-  const contextualFollowUp=/^(why|how|when|where|what about|and|but|does it|can it|is it|will it|that|this|it|they)\\b/i.test(message)&&history.some(x=>scopeTerms.some(term=>x.content.toLowerCase().includes(term)));
+  const contextualFollowUp=/^(why|how|when|where|what about|and|but|does it|can it|is it|will it|that|this|it|they)\b/i.test(message)&&history.some(x=>scopeTerms.some(term=>x.content.toLowerCase().includes(term)));
   const ip=request.headers.get("CF-Connecting-IP")||"unknown";
   const burstKey="zyro-ai-burst:"+await hash(ip);
   try{const recent=await env.RATE_LIMITS.get(burstKey);if(recent&&Number(recent)>=8)return json({error:"You're sending messages too quickly. Please wait a minute."},429);await env.RATE_LIMITS.put(burstKey,String(Number(recent||0)+1),{expirationTtl:60})}catch{}
