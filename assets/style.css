@@ -279,3 +279,6 @@ body.page-enter{animation:page-enter .32s var(--ease) both}
 .za-intro.za-compact{padding:12px 16px}.za-intro.za-compact h2{font-size:19px;margin:5px 0}.za-intro.za-compact p{display:none}.za-intro.za-compact .za-suggestions{display:none}
 @media(max-width:640px){#zyro-assistant{right:14px;bottom:14px}.za-panel{position:fixed;right:8px;bottom:78px;width:calc(100vw - 16px);height:min(680px,calc(100dvh - 100px));min-height:400px}.za-launch-label{display:none}.za-launch{padding:8px}.za-foot{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.za-panel{transition:none}}
+
+/* Avoid duplicate chat surfaces if a legacy injected assistant is present. */
+.ai-launcher,.ai-panel{display:none!important}
