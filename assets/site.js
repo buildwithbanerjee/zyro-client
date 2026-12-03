@@ -65,3 +65,29 @@ document.addEventListener('DOMContentLoaded',()=>{
  root.querySelectorAll('.za-suggestions button').forEach(b=>b.addEventListener('click',()=>{input.value=b.textContent;form.requestSubmit()}));
  form.addEventListener('submit',async e=>{e.preventDefault();const text=input.value.trim();if(!text||busy||remaining===0)return;busy=true;input.value='';input.disabled=true;form.querySelector('button').disabled=true;intro.classList.add('za-compact');add('user',text);const pending=add('assistant','Thinking through your Zyro question…');pending.classList.add('za-pending');try{const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,visitorId,history})});const data=await response.json();pending.remove();if(!response.ok)throw Object.assign(new Error(data.error||'The assistant could not respond.'),{status:response.status,data});const answer=String(data.answer||'I could not prepare an answer. Please try again.');add('assistant',answer);history.push({role:'user',content:text},{role:'assistant',content:answer});if(history.length>12)history.splice(0,history.length-12);if(Number.isFinite(data.remaining))setQuota(data.remaining)}catch(err){pending.remove();add('assistant',err.data?.error||'Zyro Assistant is temporarily unavailable. Please try again shortly.');if(err.status===429)setQuota(0)}finally{busy=false;input.disabled=remaining===0;form.querySelector('button').disabled=remaining===0;if(remaining>0)input.focus()}});
 });
+
+/* Zyro Assistant: project-scoped support chat */
+document.addEventListener("DOMContentLoaded",()=>{
+ if(document.querySelector(".ai-launcher"))return;
+ const launcher=document.createElement("button");launcher.className="ai-launcher";launcher.type="button";launcher.setAttribute("aria-label","Open Zyro Assistant");launcher.setAttribute("aria-expanded","false");launcher.setAttribute("aria-controls","zyro-ai-panel");launcher.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3v-14Z"/><path d="M8 10h8M8 13.5h5"/></svg>';
+ const panel=document.createElement("section");panel.className="ai-panel";panel.id="zyro-ai-panel";panel.setAttribute("aria-label","Zyro Assistant chat");panel.innerHTML='<div class="ai-head"><div class="ai-mark">Z</div><div class="ai-head-copy"><strong>ZYRO ASSISTANT</strong><small>Project support · AI powered</small></div><button class="ai-close" type="button" aria-label="Close chat">×</button></div><div class="ai-log" role="log" aria-live="polite" aria-relevant="additions"><div class="ai-message assistant">Hey. I’m Zyro Assistant. Ask me about the launcher, its development, platform targets, roadmap, or support. I only discuss Zyro Client.</div></div><form class="ai-compose"><div class="ai-limit"><span class="ai-remaining">10 messages available today</span><span>10 / DAY</span></div><div class="ai-input-row"><textarea class="ai-input" rows="1" maxlength="900" placeholder="Ask about Zyro Client…" aria-label="Message Zyro Assistant" required></textarea><button class="ai-send" type="submit">Send</button></div><small class="ai-disclaimer">Project-only assistant. Avoid sharing passwords, tokens, or private information. Chats are not saved as a conversation history.</small></form>';
+ document.body.append(launcher,panel);
+ const log=panel.querySelector(".ai-log"),form=panel.querySelector("form"),input=panel.querySelector(".ai-input"),send=panel.querySelector(".ai-send"),remaining=panel.querySelector(".ai-remaining"),close=panel.querySelector(".ai-close");
+ const history=[];
+ const add=(text,role)=>{const item=document.createElement("div");item.className="ai-message "+role;item.textContent=text;log.append(item);log.scrollTop=log.scrollHeight;return item};
+ const setOpen=open=>{panel.classList.toggle("open",open);launcher.setAttribute("aria-expanded",String(open));launcher.setAttribute("aria-label",open?"Close Zyro Assistant":"Open Zyro Assistant");if(open)input.focus()};
+ launcher.addEventListener("click",()=>setOpen(!panel.classList.contains("open")));close.addEventListener("click",()=>{setOpen(false);launcher.focus()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open")){setOpen(false);launcher.focus()}});
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();const message=input.value.trim();if(!message||send.disabled)return;
+  add(message,"user");history.push({role:"user",content:message});input.value="";send.disabled=true;send.textContent="…";
+  const pending=add("Checking the project knowledge base…","assistant");
+  try{
+   const response=await fetch("/api/assistant",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({message,history:history.slice(-5,-1)})});
+   const data=await response.json();pending.remove();
+   if(data.answer){add(data.answer,"assistant");history.push({role:"assistant",content:data.answer});if(Number.isInteger(data.remaining))remaining.textContent=data.remaining+" messages remaining today";if(data.remaining===0)send.disabled=true}
+   else{add(data.error||"I couldn't complete that request.","assistant");if(data.remaining===0){remaining.textContent="Daily limit reached";send.disabled=true}}
+  }catch{pending.remove();add("Connection issue. Your message may not have been counted. Please try again.","assistant")}
+  finally{send.textContent="Send";if(!send.disabled)input.focus()}
+ });
+});
