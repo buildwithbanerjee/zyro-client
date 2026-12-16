@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  };
  const svg=(key)=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(icons[key]||icons.home)+'</svg>';
  const root=document.createElement('aside');root.id='zyro-dock';root.innerHTML='<button class="zd-trigger" type="button" aria-expanded="false" aria-controls="zd-panel" aria-label="Open Zyro navigation"><span class="zd-z">Z</span><span class="zd-trigger-copy">NAVIGATE</span><span class="zd-trigger-arrow">⌑</span></button><section class="zd-panel" id="zd-panel" aria-label="Zyro site navigation" aria-hidden="true"><header class="zd-head"><div><span class="zd-overline">ZYRO / SYSTEM</span><strong>Navigation</strong></div><button class="zd-close" type="button" aria-label="Close navigation">×</button></header><div class="zd-links">'+groups.map(g=>'<div class="zd-group"><span class="zd-group-title">'+g.name+'</span>'+g.items.map(([label,url,key])=>'<a class="zd-link" href="'+url+'" data-path="'+url+'">'+svg(key)+'<span>'+label+'</span><span class="zd-link-arrow">↗</span></a>').join('')+'</div>').join('')+'</div><footer class="zd-footer"><span><i></i> ZYRO CLIENT</span><span>BUILT FOR SPEED</span></footer></section>';
- document.body.append(root);
+ document.documentElement.append(root);
  const trigger=root.querySelector('.zd-trigger'),panel=root.querySelector('.zd-panel'),close=root.querySelector('.zd-close');
  const current=location.pathname.replace(/index\.html$/,'').replace(/\/$/,'')||'/';
  root.querySelectorAll('.zd-link').forEach(a=>{const path=a.dataset.path.replace(/\/$/,'')||'/';if(path===current){a.classList.add('is-current');a.setAttribute('aria-current','page')}});
