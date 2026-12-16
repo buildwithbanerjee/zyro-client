@@ -1,7 +1,6 @@
-const ALLOWED_ORIGINS = new Set([
-  "https://zyro-client.pages.dev",
-  "https://overhaul.zyro-client.pages.dev"
-]);
+const isAllowedOrigin = origin =>
+  origin === "https://zyro-client.pages.dev" ||
+  /^https:\/\/(?:[a-z0-9-]+\.)?zyro-client\.pages\.dev$/i.test(origin);
 
 const SYSTEM = `You are Zyro Assistant, the helpful product-support assistant for Zyro Client.
 
@@ -81,7 +80,7 @@ async function visitorKeyFor(request, visitorId) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    if (!ALLOWED_ORIGINS.has(origin)) return new Response("Forbidden", { status: 403 });
+    if (!isAllowedOrigin(origin)) return new Response("Forbidden", { status: 403 });
 
     if (request.method === "OPTIONS") return new Response(null, {
       status: 204,
