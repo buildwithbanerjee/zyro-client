@@ -3,7 +3,7 @@
 Static site for Cloudflare Pages. `index.html` sits at the root of this folder and of the zip.
 
 ## Deploy
-Cloudflare Pages > Direct Upload > upload the zip, or run `wrangler pages deploy .` from this folder. No build command, output directory is the root.
+Cloudflare Pages Git integration: no build command, output directory `.` (repository root). For manual deployment, run `wrangler pages deploy .` from this folder.
 
 ## Notes
 - Public test builds: [Windows and Linux downloads](https://zyro-client.pages.dev/downloads/). These are testing builds; compatibility and minimum hardware requirements are still being validated.
