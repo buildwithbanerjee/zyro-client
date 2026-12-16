@@ -140,3 +140,13 @@ sakuga-button{display:inline-flex;vertical-align:middle;cursor:pointer}
 .signup-form .form-status.error{color:#ff9a9a}
 .honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
 @media(max-width:700px){.signup-band{grid-template-columns:1fr;padding:24px;gap:24px}.signup-row{flex-direction:column}.signup-row .button{width:100%}}
+
+/* Feedback form controls */
+#feedback-form{max-width:760px}
+#feedback-form label{display:grid;gap:8px;color:#c7d5e6;font-size:11px;font-weight:700}
+#feedback-form input:not([type=checkbox]),#feedback-form select,#feedback-form textarea{width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:7px;background:#050b16;color:var(--white);font:13px/1.5 Inter,system-ui,sans-serif}
+#feedback-form textarea{resize:vertical;min-height:150px}
+#feedback-form input:focus,#feedback-form select:focus,#feedback-form textarea:focus{outline:2px solid var(--cyan);outline-offset:2px}
+#feedback-form .button{justify-self:start}
+#feedback-form .form-status{min-height:18px;margin:0;color:#8fe3bd;font-size:11px}
+#feedback-form .form-status.error{color:#ff9a9a}
