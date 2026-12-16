@@ -8,7 +8,8 @@
  const respond=q=>{const s=q.toLowerCase(),p=kb.packages,win=p[0],app=p[1],deb=p[2],arch=p[3];let t,a=actions.downloads;
  if(/which build|which.*download|build do i need/.test(s)){const ua=navigator.userAgent;if(/Windows NT/i.test(ua))t='For Windows 10/11 x64, choose '+win.name+' ('+win.size+').';else if(/Android|iPhone|iPad|Macintosh|Mac OS X/i.test(ua))t='Zyro currently publishes Windows 10/11 x64 and Linux x86_64 packages; this device has no dedicated package.';else if(/Linux|X11/i.test(ua))t='For Linux x86_64, choose '+app.name+' ('+app.size+'), '+deb.name+' or '+arch.name+'.';else t='Choose '+win.platform+' or one of the Linux x86_64 packages. All four formats are listed on Downloads.'}
  else if(/checksum|sha.?256|verify/.test(s))t='Download the SHA-256 manifest and compare the full hash for your package. A match confirms file integrity, not a security audit.';
- else if(/does it work on linux|work on linux|linux support|compatible.*linux/.test(s))t=kb.requirements;\n else if(/install|linux/.test(s)){t='Linux install steps:\nAppImage: '+kb.install.appimage+'\nDebian: '+kb.install.debian+'\nArch: '+kb.install.arch;}
+ else if(/does it work on linux|work on linux|linux support|compatible.*linux/.test(s))t=kb.requirements;
+ else if(/install|linux/.test(s)){t='Linux install steps:\nAppImage: '+kb.install.appimage+'\nDebian: '+kb.install.debian+'\nArch: '+kb.install.arch;}
  else if(/bug|broke|feedback|report/.test(s)){t='Use the feedback form to share your OS, what happened and relevant logs. Remove passwords and tokens first.';a=actions.feedback}
  else if(/safe|security/.test(s))t=kb.knownIssues;
  else if(/requirements|compatible|supported|does it work/.test(s))t=kb.requirements;
