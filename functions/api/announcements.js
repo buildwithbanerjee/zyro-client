@@ -1,2 +1,0 @@
-const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
-export async function onRequestGet({env}){try{const raw=await env.ANNOUNCEMENTS.get('active');if(!raw)return json({announcement:null});const announcement=JSON.parse(raw);return json({announcement:announcement?.active?announcement:null})}catch{return json({announcement:null})}}
