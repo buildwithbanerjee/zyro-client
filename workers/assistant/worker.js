@@ -133,7 +133,16 @@ export default {
       let knowledge = {};
       try {
         const knowledgeResponse = await fetch(new URL("/data/zyro-public.json", origin).toString(), { cf: { cacheTtl: 300 } });
-        if (knowledgeResponse.ok) knowledge = await knowledgeResponse.json();
+        if (knowledgeResponse.ok) {
+          const publicData = await knowledgeResponse.json();
+          knowledge = {
+            product: publicData.product || {},
+            release: publicData.release || {},
+            support: publicData.support || {},
+            urls: publicData.urls || {},
+            earlyAccess: publicData.earlyAccess || {}
+          };
+        }
       } catch {}
 
       const messages = [
