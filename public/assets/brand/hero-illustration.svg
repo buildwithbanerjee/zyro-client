@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Zyro Client original hero illustration</title>
+<desc id="desc">A luminous geometric blue Z above a futuristic horizon with converging light paths and a subtle technical grid.</desc>
+<defs>
+ <linearGradient id="z" x1="170" y1="110" x2="580" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#35F0FF"/><stop offset=".42" stop-color="#078BFF"/><stop offset="1" stop-color="#2547FF"/></linearGradient>
+ <linearGradient id="edge" x1="200" y1="130" x2="560" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#A5FFFF"/><stop offset=".5" stop-color="#28BFFF"/><stop offset="1" stop-color="#456BFF"/></linearGradient>
+ <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 270 -330 0 380 330)" gradientUnits="userSpaceOnUse"><stop stop-color="#087BFF" stop-opacity=".34"/><stop offset="1" stop-color="#031027" stop-opacity="0"/></radialGradient>
+ <linearGradient id="beam" x1="380" y1="365" x2="380" y2="590" gradientUnits="userSpaceOnUse"><stop stop-color="#27E9FF" stop-opacity=".95"/><stop offset="1" stop-color="#087BFF" stop-opacity="0"/></linearGradient>
+ <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#43CFFF" stroke-opacity=".12"/></pattern>
+ <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<circle cx="380" cy="300" r="275" fill="url(#glow)"/>
+<path d="M75 420H685V570H75z" fill="url(#grid)" opacity=".45"/>
+<ellipse cx="380" cy="432" rx="245" ry="25" fill="#087BFF" opacity=".15" filter="url(#blur)"/>
+<path d="M70 470 380 390 690 470M125 520 380 410 635 520M210 565 380 420 550 565" stroke="#087BFF" stroke-opacity=".38" stroke-width="2"/>
+<path d="M0 500 380 404 760 500M0 555 380 414 760 555" stroke="#23CFFF" stroke-opacity=".22"/>
+<path d="M380 400V590" stroke="url(#beam)" stroke-width="5"/>
+<path d="M380 398 365 445 380 435 395 445Z" fill="#A8FFFF" opacity=".8" filter="url(#soft)"/>
+<path d="M205 155 565 155 492 238 335 238 525 330 455 408 160 408 236 326 377 326 185 235Z" fill="#087BFF" opacity=".16" filter="url(#blur)"/>
+<path d="M215 145H572L496 230H352L535 321L459 405H172L247 320H390L207 229Z" fill="url(#z)"/>
+<path d="M215 145H572L496 230H352" stroke="url(#edge)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M535 321 459 405H172" stroke="#24DFFF" stroke-opacity=".8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M247 320 390 320" stroke="#9CFFFF" stroke-opacity=".55" stroke-width="2"/>
+<path d="M240 160H548" stroke="#D8FFFF" stroke-opacity=".3" stroke-width="2"/>
+<path d="M78 300 180 280M580 280 680 250M110 350 190 335M575 350 660 330" stroke="#17BFFF" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+<circle cx="380" cy="405" r="7" fill="#D5FFFF"/><circle cx="380" cy="405" r="20" stroke="#25DFFF" stroke-opacity=".45"/>
+<g fill="#8BEFFF"><circle cx="125" cy="180" r="2"/><circle cx="640" cy="170" r="2"/><circle cx="605" cy="390" r="2"/><circle cx="145" cy="400" r="1.5"/></g>
+</svg>

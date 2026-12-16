@@ -1,0 +1,6 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';import {pageContent} from '../data/site';
+export function getStaticPaths(){return Object.entries(pageContent).map(([slug,content])=>({params:{slug},props:{slug,content}}))}
+const{slug,content}=Astro.props;
+---
+<SiteLayout title={slug.charAt(0).toUpperCase()+slug.slice(1)} description={content.intro} active={`/${slug}/`}><section class="page-hero"><div class="container"><div class="eyebrow">Zyro Client / {slug}</div><h1>{content.title}</h1><p>{content.intro}</p></div></section><section class="page-content"><div class="container"><div class="content-list">{content.sections.map(item=><article class="content-row"><h3>{item[0]}</h3><p>{item[1]}</p>{item[2]&&<span class="tag">{item[2]}</span>}</article>)}</div></div></section></SiteLayout>
