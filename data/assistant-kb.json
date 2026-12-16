@@ -1,0 +1,40 @@
+{
+  "version": "0.3.0-alpha.4",
+  "packages": [
+    {
+      "name": "Windows installer",
+      "platform": "Windows 10/11 x64",
+      "file": "ZyroClient-Windows-x64-Setup.exe",
+      "size": "6.5 MB",
+      "url": "https://zyro-downloads.pages.dev/latest/ZyroClient-Windows-x64-Setup.exe"
+    },
+    {
+      "name": "Linux AppImage",
+      "platform": "Linux x86_64",
+      "file": "ZyroClient.AppImage",
+      "size": "9.3 MB",
+      "url": "https://zyro-downloads.pages.dev/latest/ZyroClient.AppImage"
+    },
+    {
+      "name": "Debian package",
+      "platform": "Ubuntu/Debian amd64",
+      "file": "zyro-client_amd64.deb",
+      "url": "https://zyro-downloads.pages.dev/latest/zyro-client_amd64.deb"
+    },
+    {
+      "name": "Arch package",
+      "platform": "Arch Linux x86_64",
+      "file": "zyro-client-x86_64.pkg.tar.zst",
+      "url": "https://zyro-downloads.pages.dev/latest/zyro-client-x86_64.pkg.tar.zst"
+    }
+  ],
+  "checksums": "https://zyro-downloads.pages.dev/latest/checksums.txt",
+  "requirements": "Windows 10/11 x64 and Linux x86_64 packages are published. Distribution-specific compatibility and minimum hardware requirements are still being validated.",
+  "knownIssues": "The build is an alpha test release. Back up Minecraft instances and worlds before testing. A matching SHA-256 checksum confirms file integrity, not that software is free of vulnerabilities.",
+  "roadmap": "Compatibility and performance validation and tester feedback are in progress. Verified feature details and stable-release readiness are next.",
+  "faq": "Zyro is a Minecraft launcher written in Rust with a native interface. Current public test packages are for Windows and Linux.",
+  "comparison": "Zyro's differentiator is its Rust-based application core and native-interface approach. Prism, MultiMC, Modrinth App and ATLauncher are established alternatives with mature workflows. Zyro has no verified performance comparison and the current feature matrix is still being confirmed.",
+  "discord": "https://discord.gg/C6Zd6HZ4ma",
+  "feedback": "/community/#feedback-form",
+  "downloads": "/downloads/"
+}
