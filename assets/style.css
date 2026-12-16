@@ -316,3 +316,45 @@ header .nav{justify-content:flex-start}
 .zd-panel{width:min(300px,calc(100vw - 72px));max-height:min(76vh,700px);}
 #zyro-dock.is-open .zd-panel{transform:translate(-54px,-50%);}
 @media(max-width:640px){#zyro-dock{top:46%;right:0}.zd-trigger{width:41px;min-height:132px;padding:10px 5px;gap:8px}.zd-z{width:26px;height:26px;font-size:19px}.zd-panel{width:min(300px,calc(100vw - 52px));max-height:calc(100dvh - 90px)}#zyro-dock.is-open .zd-panel{transform:translate(-49px,-50%)}}
+
+
+/* 2026-12-16: focused responsive fixes, preserving the original Zyro visual system. */
+@media(max-width:760px){
+  .home-showcase,.philosophy,.timeline-section{padding:56px 0}
+  .home-showcase-head,.timeline-head{margin-bottom:22px}
+  .section-index{font-size:11px;letter-spacing:.14em}
+  .home-showcase-head p,.timeline-head p,.capability p,.home-timeline p,.spec-cell span{font-size:13px;line-height:1.6}
+  .capability{min-height:0;padding:20px}
+  .home-timeline article{padding-right:12px}
+  .home-timeline h3{font-size:17px}
+  .spec-cell{padding:17px 14px}
+}
+@media(max-width:640px){
+  .hero{
+    padding:42px 0 52px;
+    background-image:linear-gradient(90deg,rgba(3,5,13,.97) 0%,rgba(3,5,13,.91) 58%,rgba(3,5,13,.62) 100%),url("/assets/brand/hero-background.png");
+    background-position:68% center;
+    background-size:auto 100%,auto 100%;
+  }
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .hero-copy{position:relative;z-index:2;width:100%;max-width:100%}
+  .hero h1{max-width:10ch;font-size:clamp(42px,11.5vw,60px);line-height:.98;overflow-wrap:normal}
+  .hero p{max-width:34ch;font-size:15px;line-height:1.65}
+  .hero-meta{font-size:12px;gap:10px 16px;margin-top:30px}
+  .home-showcase,.philosophy,.timeline-section{padding:48px 0}
+  .capability-grid{grid-template-columns:1fr}
+  .capability{padding:18px}
+  .capability p,.home-timeline p,.spec-cell span{font-size:13px}
+  .home-timeline{row-gap:22px}
+  #zyro-dock{right:max(8px,env(safe-area-inset-right));top:46%}
+  .zd-trigger{width:38px;min-height:124px;padding:9px 4px}
+  .zd-panel{right:calc(100% + 8px);width:min(300px,calc(100vw - 64px));max-height:calc(100dvh - 88px)}
+  #zyro-dock.is-open .zd-panel{transform:translateY(-50%)}
+}
+@media(min-width:641px){
+  .zd-panel{right:calc(100% + 10px)}
+  #zyro-dock.is-open .zd-panel{transform:translateY(-50%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .button,.navcta,.zd-panel,.zd-link{transition:none!important}
+}
