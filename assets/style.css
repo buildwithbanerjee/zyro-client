@@ -358,3 +358,6 @@ header .nav{justify-content:flex-start}
 @media(prefers-reduced-motion:reduce){
   .button,.navcta,.zd-panel,.zd-link{transition:none!important}
 }
+
+/* Sakuga VFX-inspired tactile press feedback, implemented as lightweight CSS. */
+.button:active,.navcta:active{transform:scale(.97,.93);filter:brightness(1.08)}
