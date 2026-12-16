@@ -1,0 +1,12 @@
+name = "zyro-ai-api-preview"
+main = "worker.js"
+compatibility_date = "2026-12-03"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zyro-website-db"
+database_id = "6937c539-3e01-4612-9c10-a4583650b2af"
