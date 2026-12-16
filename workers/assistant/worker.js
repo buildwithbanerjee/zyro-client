@@ -153,12 +153,13 @@ export default {
 
       let parsed = null;
       try {
-        const result = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
+        const result = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
           messages,
           max_tokens: 450,
           temperature: 0.2,
           top_p: 0.9,
-          response_format: { type: "json_object" }
+          response_format: { type: "json_object" },
+          chat_template_kwargs: { enable_thinking: false }
         });
         parsed = parseModelOutput(result);
       } catch {}
