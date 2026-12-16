@@ -400,3 +400,13 @@ header .nav{justify-content:flex-start}
 .za-action{display:inline-block;margin-top:8px;color:var(--cy);font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.scoop-home{grid-template-columns:1fr}.scoop-home .text-link{grid-column:auto}.hash-checker{grid-template-columns:1fr}.hash-checker label,.hash-checker p{grid-column:auto}.za-panel{width:min(94vw,420px)}.za-suggestions{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.comparison{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.comparison h2{font:italic 800 24px var(--disp);text-transform:uppercase}
+.comparison>p{color:var(--mut);font-size:12px}
+.comparison-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+.comparison-table{width:100%;min-width:720px;border-collapse:collapse;font-size:11px}
+.comparison-table th,.comparison-table td{padding:12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+.comparison-table thead th{color:var(--cy);background:rgba(0,201,242,.06);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.comparison-table tbody th{color:#e8f4ff;white-space:nowrap}
+.comparison-table td:empty::after{content:"—";color:rgba(160,180,205,.25)}
