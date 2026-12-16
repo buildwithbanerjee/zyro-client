@@ -1,0 +1,14 @@
+{
+  "name": "Zyro Client",
+  "short_name": "Zyro",
+  "description": "A Minecraft launcher engineered in Rust.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#03050D",
+  "theme_color": "#03050D",
+  "icons": [
+    {"src": "/assets/brand/app-icon-256.png", "sizes": "256x256", "type": "image/png"},
+    {"src": "/assets/brand/app-icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
