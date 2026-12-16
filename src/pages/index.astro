@@ -79,5 +79,15 @@ import { site } from '../data/site';
     <div><div class="eyebrow">05 / Join the build</div><h2>Help shape Zyro.</h2><p>Follow announcements, share feedback, and keep an eye on the test channel as the launcher develops.</p></div>
     <div class="hero-actions"><a class="button primary" href={site.discord} target="_blank" rel="noopener noreferrer">Join the community ↗</a><a class="button" href="/faq/">Read the FAQ</a></div>
   </div></section>
+  <section class="section section-signup"><div class="container signup-band">
+    <div><div class="eyebrow">06 / Early access</div><h2>Be there from the beginning.</h2><p>Leave your email to hear when an early-access program opens. Signup is optional, and no emails are sent before the program is ready.</p></div>
+    <form id="early-access-form" class="signup-form">
+      <label for="early-email">Email address</label>
+      <div class="signup-row"><input id="early-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required/><button class="button primary" type="submit">Notify me ↗</button></div>
+      <label class="consent"><input type="checkbox" name="consent" required/><span>I agree to receive Zyro early-access updates when the program opens.</span></label>
+      <input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div></section>
   <script>document.querySelector("#hero-download-cta")?.addEventListener("click",()=>window.location.assign("/downloads/"));</script>
 </SiteLayout>
