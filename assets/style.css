@@ -410,3 +410,8 @@ header .nav{justify-content:flex-start}
 .comparison-table thead th{color:var(--cy);background:rgba(0,201,242,.06);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
 .comparison-table tbody th{color:#e8f4ff;white-space:nowrap}
 .comparison-table td:empty::after{content:"—";color:rgba(160,180,205,.25)}
+
+.za-form input{flex:1;min-width:0;height:40px;border:1px solid rgba(137,174,220,.2);border-radius:2px;background:#030812;color:#f5f7fa;padding:10px 12px;font:12px Inter,sans-serif;outline:none}
+.za-form input:focus{border-color:#00c9f2}
+.za-form input::placeholder{color:#72839a}
+.za-form button{flex:0 0 39px}
