@@ -123,3 +123,20 @@ sakuga-button{display:inline-flex;vertical-align:middle;cursor:pointer}
 .assistant-hint sakuga-agent-status::part(controls),
 #zyro-assistant .za-pending sakuga-agent-status::part(controls){display:none!important}
 .assistant-hint sakuga-agent-status{--sk-ink:#eaf7ff;--sk-card:#07101f;--sk-pri:#00c9f2;--sk-acc:#087bff}
+
+.section-signup{padding-top:35px}
+.signup-band{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center;padding:32px;border:1px solid rgba(0,201,242,.22);border-radius:16px;background:linear-gradient(115deg,rgba(8,123,255,.12),rgba(5,10,20,.92))}
+.signup-band h2{margin:12px 0 9px;font:italic 800 clamp(30px,4vw,44px)/1 "Exo 2",sans-serif;text-transform:uppercase}
+.signup-band>div>p{max-width:510px;margin:0;color:var(--muted);font-size:13px}
+.signup-form{display:grid;gap:10px}
+.signup-form>label:first-child{font-size:11px;color:#c8d6e7;font-weight:700}
+.signup-row{display:flex;gap:9px}
+.signup-row input{min-width:0;flex:1;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:7px;background:#050b16;color:var(--white);font:13px Inter,system-ui,sans-serif}
+.signup-row input:focus{outline:2px solid var(--cyan);outline-offset:2px}
+.signup-row .button{white-space:nowrap}
+.signup-form .consent{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:10px;line-height:1.6}
+.signup-form .consent input{margin:3px 0 0;accent-color:var(--cyan)}
+.signup-form .form-status{min-height:18px;margin:0;color:#8fe3bd;font-size:11px}
+.signup-form .form-status.error{color:#ff9a9a}
+.honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+@media(max-width:700px){.signup-band{grid-template-columns:1fr;padding:24px;gap:24px}.signup-row{flex-direction:column}.signup-row .button{width:100%}}
