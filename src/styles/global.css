@@ -118,3 +118,8 @@ sakuga-button{display:inline-flex;vertical-align:middle;cursor:pointer}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr 1fr;gap:4px}.hero-home h1{font-size:clamp(54px,8vw,76px)}.hero-visual{min-height:370px}.hero-console{left:0;bottom:5px}.community-band{align-items:flex-start;flex-direction:column}}
 @media(max-width:700px){.hero-home{min-height:auto}.hero-grid{grid-template-columns:1fr;padding-top:55px;padding-bottom:35px}.hero-home .hero-content{padding:20px 0 0}.hero-home h1{font-size:clamp(50px,13vw,72px)}.hero-home .hero-copy{font-size:14px}.hero-visual{min-height:310px;margin-top:8px}.hero-visual>img{width:112%;max-width:470px}.hero-console{left:0;bottom:2px;width:245px}.visual-caption{right:0;bottom:12px;font-size:6px}.strip-inner{justify-content:flex-start;gap:10px 18px}.release-banner{padding:24px;align-items:flex-start}.architecture-grid{grid-template-columns:1fr}.community-band{padding:25px}.community-band .hero-actions{width:100%}.community-band .button{flex:1}}
 @media(prefers-reduced-motion:reduce){.hero-visual>img{animation:none}}
+
+/* Sakuga agent status is used as a visual status indicator, not its demo control gallery. */
+.assistant-hint sakuga-agent-status::part(controls),
+#zyro-assistant .za-pending sakuga-agent-status::part(controls){display:none!important}
+.assistant-hint sakuga-agent-status{--sk-ink:#eaf7ff;--sk-card:#07101f;--sk-pri:#00c9f2;--sk-acc:#087bff}
