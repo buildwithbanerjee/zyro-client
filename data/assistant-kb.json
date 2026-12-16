@@ -35,6 +35,11 @@
   "faq": "Zyro is a Minecraft launcher written in Rust with a native interface. Current public test packages are for Windows and Linux.",
   "comparison": "Zyro's differentiator is its Rust-based application core and native-interface approach. Prism, MultiMC, Modrinth App and ATLauncher are established alternatives with mature workflows. Zyro has no verified performance comparison and the current feature matrix is still being confirmed.",
   "discord": "https://discord.gg/C6Zd6HZ4ma",
-  "feedback": "/community/#feedback-form",
-  "downloads": "/downloads/"
+  "feedback": "/community/#feedback",
+  "downloads": "/downloads/",
+  "install": {
+    "appimage": "chmod +x ZyroClient.AppImage\n./ZyroClient.AppImage",
+    "debian": "sudo apt install ./zyro-client_amd64.deb",
+    "arch": "sudo pacman -U ./zyro-client-x86_64.pkg.tar.zst"
+  }
 }
