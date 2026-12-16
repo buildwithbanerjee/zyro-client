@@ -9,7 +9,6 @@ export const site = {
     directory: 'https://zyro-downloads.pages.dev/releases/v0.0.1-test/',
     latestDirectory: 'https://zyro-downloads.pages.dev/latest/',
     checksums: 'https://zyro-downloads.pages.dev/latest/checksums.txt',
-    versionFile: 'https://zyro-downloads.pages.dev/latest/VERSION',
     packages: [
       { name: 'Windows installer', detail: '64-bit Windows installer', file: 'ZyroClient-Windows-x64-Setup.exe', extension: 'EXE', platform: 'Windows x64' },
       { name: 'Linux AppImage', detail: 'Portable Linux application', file: 'ZyroClient.AppImage', extension: 'APPIMAGE', platform: 'Linux x86_64' },
