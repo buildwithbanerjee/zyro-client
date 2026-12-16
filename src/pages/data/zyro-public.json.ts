@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { site, pageContent } from '../../data/site';
 
+export const prerender = true;
+
 export const GET: APIRoute = () => {
   const knowledge = {
     product: {
