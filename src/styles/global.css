@@ -3,3 +3,73 @@
 sakuga-button{--sk-ink:#f5f7fa;--sk-card:#081326;--sk-pri:#087bff;--sk-acc:#00c9f2;display:inline-block;vertical-align:middle}sakuga-button::part(button){font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:.04em}
 
 #zyro-assistant .za-pending{display:flex;align-items:center;gap:10px}#zyro-assistant .za-pending sakuga-agent-status{--sk-ink:#eaf7ff;--sk-card:#07101f;--sk-pri:#00c9f2;--sk-acc:#087bff;flex:0 0 auto}#zyro-assistant .za-pending span:last-child{color:var(--muted,#a8afbe);font-size:12px}
+
+/* Existing assistant and dock component styles retained during the Astro migration. */
+/* Zyro Assistant */
+#zyro-assistant{position:fixed;right:26px;bottom:24px;z-index:90;font-family:Inter,system-ui,sans-serif;color:#f5f7fa}
+.za-launch{display:flex;align-items:center;gap:11px;padding:9px 16px 9px 9px;background:#07111e;border:1px solid rgba(0,201,242,.5);color:#eaf6ff;border-radius:4px;box-shadow:0 12px 42px rgba(0,0,0,.45);cursor:pointer;font:700 10px Inter;letter-spacing:.14em}
+.za-launch-mark,.za-avatar{display:grid;place-items:center;background:linear-gradient(145deg,#00c9f2,#087bff);color:#00101b;font:italic 800 22px "Exo 2",sans-serif;width:36px;height:36px}
+.za-launch-dot,.za-head-copy i{width:6px;height:6px;border-radius:50%;background:#00d5a0;box-shadow:0 0 10px #00d5a0}
+.za-panel{position:absolute;right:0;bottom:58px;width:min(390px,calc(100vw - 32px));height:min(620px,calc(100dvh - 112px));min-height:430px;display:flex;flex-direction:column;background:#050a13;border:1px solid rgba(0,201,242,.28);box-shadow:0 24px 90px rgba(0,0,0,.68);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .18s,transform .18s,visibility .18s}
+.za-panel.is-open{opacity:1;visibility:visible;transform:translateY(0)}
+.za-head{display:flex;align-items:center;gap:11px;padding:15px;border-bottom:1px solid rgba(137,174,220,.15);background:#080f1b}
+.za-avatar{width:34px;height:34px;font-size:20px}
+.za-head-copy{display:grid;gap:4px;flex:1}.za-head-copy strong{font:700 14px "Exo 2",sans-serif;letter-spacing:.02em}.za-head-copy span{display:flex;align-items:center;gap:6px;color:#8292aa;font-size:8px;letter-spacing:.14em;font-weight:700}
+.za-quota{font:700 10px Inter;color:#00c9f2;white-space:nowrap}
+.za-close{background:transparent;border:0;color:#a8afbe;font-size:25px;cursor:pointer;padding:0 3px}
+.za-intro{padding:24px 20px 17px;border-bottom:1px solid rgba(137,174,220,.12)}
+.za-kicker{font-size:8px;color:#00c9f2;letter-spacing:.2em;font-weight:700}
+.za-intro h2{font:italic 800 29px/1.03 "Exo 2",sans-serif;text-transform:uppercase;margin:10px 0}
+.za-intro p{font-size:11px;line-height:1.6;color:#a8afbe;margin:0 0 15px}
+.za-suggestions{display:flex;flex-wrap:wrap;gap:6px}.za-suggestions button{background:#0a1727;border:1px solid rgba(137,174,220,.18);color:#b8d6e7;padding:7px 9px;font:600 9px Inter;cursor:pointer}
+.za-messages{flex:1;overflow:auto;padding:14px 16px;display:grid;align-content:start;gap:12px}
+.za-message{max-width:92%;padding:10px 12px;border:1px solid rgba(137,174,220,.14);background:#0a1422}
+.za-message.user{justify-self:end;background:#092239;border-color:rgba(0,201,242,.22)}
+.za-message-label{font:700 8px Inter;letter-spacing:.14em;color:#00c9f2}
+.za-message p{font:12px/1.65 Inter,sans-serif;color:#e2eaf2;margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.za-pending p{color:#9baec2}
+.za-form{display:flex;align-items:end;gap:8px;padding:12px;border-top:1px solid rgba(137,174,220,.15);background:#080f1b}
+.za-form textarea{resize:none;max-height:88px;flex:1;min-width:0;border:1px solid rgba(137,174,220,.2);background:#030812;color:#f5f7fa;padding:11px;font:12px/1.5 Inter;outline:none}
+.za-form textarea:focus{border-color:#00c9f2}.za-form button{width:39px;height:39px;border:0;background:#00c9f2;color:#00101b;font-size:23px;cursor:pointer}.za-form button:disabled{opacity:.35;cursor:not-allowed}
+.za-foot{display:flex;justify-content:space-between;gap:8px;padding:0 13px 11px;color:#64758b;font:700 7px Inter;letter-spacing:.1em}
+.za-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.za-intro.za-compact{padding:12px 16px}.za-intro.za-compact h2{font-size:19px;margin:5px 0}.za-intro.za-compact p{display:none}.za-intro.za-compact .za-suggestions{display:none}
+@media(max-width:640px){#zyro-assistant{right:14px;bottom:14px}.za-panel{position:fixed;right:8px;bottom:78px;width:calc(100vw - 16px);height:min(680px,calc(100dvh - 100px));min-height:400px}.za-launch-label{display:none}.za-launch{padding:8px}.za-foot{font-size:6px}}
+@media(prefers-reduced-motion:reduce){.za-panel{transition:none}}
+
+/* Avoid duplicate chat surfaces if a legacy injected assistant is present. */
+.ai-launcher,.ai-panel{display:none!important}
+
+/* Zyro Dock: floating application-style navigation */
+header .navlinks,header .navcta,header .menu,header .mobile-nav{display:none!important}
+header .nav{justify-content:flex-start}
+#zyro-dock{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:85;font-family:Inter,system-ui,sans-serif;color:#eaf0f7;pointer-events:none}
+.zd-trigger{pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;width:54px;min-height:174px;padding:15px 8px;background:linear-gradient(180deg,#111c29,#07101a);border:1px solid rgba(0,201,242,.38);border-right:0;box-shadow:0 12px 40px rgba(0,0,0,.5);color:#eaf0f7;cursor:pointer}
+.zd-z{display:grid;place-items:center;width:31px;height:31px;background:#071d2a;border:1px solid rgba(0,201,242,.55);color:#00c9f2;font:italic 800 23px "Exo 2",sans-serif}
+.zd-trigger-copy{writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;font-weight:800;letter-spacing:.22em;color:#9eb3c7}
+.zd-trigger-arrow{font-size:17px;color:#00c9f2;line-height:1}
+.zd-panel{pointer-events:auto;position:absolute;right:0;top:50%;transform:translate(18px,-50%);width:310px;max-height:min(78vh,760px);display:flex;flex-direction:column;background:rgba(5,10,18,.98);border:1px solid rgba(0,201,242,.36);box-shadow:0 24px 90px rgba(0,0,0,.72);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;backdrop-filter:blur(16px)}
+#zyro-dock.is-open .zd-panel{opacity:1;visibility:visible;transform:translate(-66px,-50%)}
+#zyro-dock.is-open .zd-trigger{opacity:.35}
+.zd-head{display:flex;align-items:center;justify-content:space-between;padding:17px 18px 14px;border-bottom:1px solid rgba(150,180,210,.14);background:#0b1420}
+.zd-head>div{display:grid;gap:5px}.zd-overline{font-size:8px;letter-spacing:.2em;color:#00c9f2;font-weight:800}.zd-head strong{font:italic 800 24px "Exo 2",sans-serif;text-transform:uppercase}
+.zd-close{border:1px solid rgba(150,180,210,.2);background:transparent;color:#b9c9d8;width:30px;height:30px;font-size:20px;cursor:pointer}
+.zd-links{padding:12px 13px 15px;overflow:auto;overscroll-behavior:contain}
+.zd-group{padding:8px 0 11px}.zd-group+.zd-group{border-top:1px solid rgba(150,180,210,.1)}
+.zd-group-title{display:block;padding:0 7px 8px;color:#657c92;font-size:8px;font-weight:800;letter-spacing:.2em}
+.zd-link{display:flex;align-items:center;gap:11px;min-height:36px;padding:7px 9px;color:#aebdcb;text-decoration:none;border:1px solid transparent;font-size:11px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.zd-link svg{width:15px;height:15px;flex:none;color:#7d9ab1}.zd-link:hover,.zd-link:focus-visible{background:#0d1e2d;border-color:rgba(0,201,242,.22);color:#f2f8fc}.zd-link.is-current{background:linear-gradient(90deg,rgba(0,201,242,.13),rgba(0,201,242,.025));border-left:2px solid #00c9f2;color:#fff}.zd-link.is-current svg{color:#00c9f2}.zd-link-arrow{margin-left:auto;color:#526a80;font-size:10px;opacity:0}.zd-link:hover .zd-link-arrow{opacity:1}
+.zd-footer{display:flex;justify-content:space-between;gap:8px;padding:11px 16px;border-top:1px solid rgba(150,180,210,.13);color:#61778d;font-size:7px;font-weight:800;letter-spacing:.12em}.zd-footer span:first-child{display:flex;align-items:center;gap:7px}.zd-footer i{width:6px;height:6px;border-radius:50%;background:#00d5a0;box-shadow:0 0 8px #00d5a0}
+.zd-trigger:focus-visible,.zd-close:focus-visible,.zd-link:focus-visible{outline:2px solid #00c9f2;outline-offset:3px}
+@media(max-width:640px){#zyro-dock{top:46%;right:0}.zd-trigger{width:43px;min-height:145px;padding:12px 6px;gap:9px}.zd-z{width:27px;height:27px;font-size:20px}.zd-trigger-copy{font-size:7px}.zd-panel{width:min(310px,calc(100vw - 54px));max-height:calc(100dvh - 90px)}#zyro-dock.is-open .zd-panel{transform:translate(-52px,-50%)}.zd-link{min-height:35px}}
+@media(prefers-reduced-motion:reduce){.zd-panel,.zd-link{transition:none}}
+
+/* Fixed Zyro navigation: attach to the document root so page entrance transforms cannot capture it. */
+#zyro-dock{position:fixed;top:50%;right:10px;bottom:auto;left:auto;transform:translateY(-50%);z-index:9999;}
+.zd-trigger{width:44px;min-height:136px;padding:11px 6px;gap:8px;border-radius:5px 0 0 5px;backdrop-filter:blur(12px);}
+.zd-z{width:27px;height:27px;font-size:20px;border-radius:3px;}
+.zd-trigger-copy{font-size:7px;letter-spacing:.19em;}
+.zd-trigger-arrow{font-size:14px;}
+.zd-panel{width:min(300px,calc(100vw - 72px));max-height:min(76vh,700px);}
+#zyro-dock.is-open .zd-panel{transform:translate(-54px,-50%);}
+@media(max-width:640px){#zyro-dock{top:46%;right:0}.zd-trigger{width:41px;min-height:132px;padding:10px 5px;gap:8px}.zd-z{width:26px;height:26px;font-size:19px}.zd-panel{width:min(300px,calc(100vw - 52px));max-height:calc(100dvh - 90px)}#zyro-dock.is-open .zd-panel{transform:translate(-49px,-50%)}}
