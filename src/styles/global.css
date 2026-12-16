@@ -41,8 +41,7 @@ sakuga-button{--sk-ink:#f5f7fa;--sk-card:#081326;--sk-pri:#087bff;--sk-acc:#00c9
 .ai-launcher,.ai-panel{display:none!important}
 
 /* Zyro Dock: floating application-style navigation */
-header .navlinks,header .navcta,header .menu,header .mobile-nav{display:none!important}
-header .nav{justify-content:flex-start}
+/* The Astro header owns responsive navigation; the floating Zyro Dock remains supplementary. */
 #zyro-dock{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:85;font-family:Inter,system-ui,sans-serif;color:#eaf0f7;pointer-events:none}
 .zd-trigger{pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;width:54px;min-height:174px;padding:15px 8px;background:linear-gradient(180deg,#111c29,#07101a);border:1px solid rgba(0,201,242,.38);border-right:0;box-shadow:0 12px 40px rgba(0,0,0,.5);color:#eaf0f7;cursor:pointer}
 .zd-z{display:grid;place-items:center;width:31px;height:31px;background:#071d2a;border:1px solid rgba(0,201,242,.55);color:#00c9f2;font:italic 800 23px "Exo 2",sans-serif}
