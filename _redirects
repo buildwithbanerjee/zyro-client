@@ -14,3 +14,11 @@
 /status/* /downloads/ 301
 /changelog /roadmap/ 301
 /changelog/* /roadmap/ 301
+/features/ / 301
+/requirements/ / 301
+/platforms/ / 301
+/architecture/ / 301
+/security/ / 301
+/about/ / 301
+/status/ /downloads/ 301
+/changelog/ /roadmap/ 301
