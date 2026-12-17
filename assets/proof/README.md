@@ -6,7 +6,8 @@ Place the genuine, unedited Zyro Client captures in this directory when ready:
 - `instance-list.png` — instance list, same build and OS.
 - `settings.png` — settings, same build and OS.
 - `walkthrough.mp4` — muted ~20-second recording: cold start → Play → in-game.
+- `walkthrough-poster.jpg` — genuine 16:9 frame from that recording, used as the video poster.
 
-Do not create illustrative mockups or use screenshots from another launcher. The homepage currently renders clearly labelled placeholders until these owner assets are supplied.
+Do not create illustrative mockups or use screenshots from another launcher. The homepage reads `data/proof-assets.json`, checks each configured asset, and automatically replaces its labelled placeholder when the genuine file is present. Available screenshots open in an accessible lightbox; the video uses muted autoplay with controls.
 
 TODO(owner): supply the three real screenshots and the 20-second walkthrough.
