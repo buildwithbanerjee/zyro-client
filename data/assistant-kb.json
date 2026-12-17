@@ -41,5 +41,20 @@
     "appimage": "chmod +x ZyroClient.AppImage\n./ZyroClient.AppImage",
     "debian": "sudo apt install ./zyro-client_amd64.deb",
     "arch": "sudo pacman -U ./zyro-client-x86_64.pkg.tar.zst"
+  },
+  "answers": {
+    "chooseWindows": "For Windows 10/11 x64, choose the Windows installer.",
+    "chooseLinux": "For Linux x86_64, choose the AppImage, Debian or Arch package.",
+    "chooseUnsupported": "Zyro currently publishes Windows 10/11 x64 and Linux x86_64 packages. This device has no dedicated package.",
+    "chooseUnknown": "Choose a Windows 10/11 x64 or Linux x86_64 package. All four published formats are listed on Downloads.",
+    "checksum": "Download the SHA-256 manifest and compare the full hash for your package. A match confirms file integrity; it is not a security audit.",
+    "linuxCompatibility": "Windows 10/11 x64 and Linux x86_64 packages are published. Distribution-specific compatibility and minimum hardware requirements are still being validated.",
+    "reportBug": "Use the feedback form to share your OS, what happened and relevant logs. Remove passwords and tokens first.",
+    "safety": "This is an alpha test build. Back up Minecraft instances and worlds before testing. A matching SHA-256 checksum confirms file integrity, not that software is free of vulnerabilities.",
+    "requirements": "Windows 10/11 x64 and Linux x86_64 packages are published. Distribution-specific compatibility and minimum hardware requirements are still being validated.",
+    "size": "Windows installer: 6.5 MB. Linux AppImage: 9.3 MB. All four package formats are listed on Downloads.",
+    "download": "Yes. Four public test packages are available: Windows installer, Linux AppImage, Debian package and Arch package.",
+    "fallback": "I can answer from Zyro's published docs only. This question is outside the knowledge base.",
+    "unavailable": "Zyro documentation is unavailable. Ask the community."
   }
 }
