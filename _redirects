@@ -22,3 +22,6 @@
 /about/ / 301
 /status/ /downloads/ 301
 /changelog/ /roadmap/ 301
+/2.0 /downloads/ 301
+/2.0/* /downloads/ 301
+/2.0/ /downloads/ 301
