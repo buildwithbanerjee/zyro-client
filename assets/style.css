@@ -396,3 +396,13 @@ header .nav{justify-content:flex-start}
 .za-form input:focus{border-color:#00c9f2}
 .za-form input::placeholder{color:#72839a}
 .za-form button{flex:0 0 39px}
+
+.proof-open{display:block;width:100%;padding:0;border:1px solid rgba(0,201,242,.3);border-radius:5px;background:#03070e;cursor:zoom-in;overflow:hidden}
+.proof-open img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+.proof-walkthrough{display:block;width:100%;max-height:560px;aspect-ratio:16/9;object-fit:contain;background:#03070e;border:1px solid var(--line);border-radius:5px}
+.proof-lightbox{width:min(94vw,1100px);max-width:1100px;max-height:92vh;padding:16px;border:1px solid rgba(0,201,242,.4);border-radius:5px;background:#050812;color:#eaf0f7}
+.proof-lightbox::backdrop{background:rgba(0,0,0,.88)}
+.proof-lightbox img{display:block;width:100%;max-height:78vh;object-fit:contain}
+.proof-lightbox form{display:flex;justify-content:flex-end;margin-bottom:10px}
+.proof-lightbox button{padding:8px 13px;border:1px solid var(--line);background:#101722;color:#eaf0f7;cursor:pointer}
+.proof-lightbox p{margin:10px 0 0;color:var(--mut);font-size:12px}
