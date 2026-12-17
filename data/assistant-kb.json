@@ -2,14 +2,14 @@
   "version": "0.3.0-alpha.4",
   "packages": [
     {
-      "name": "Windows installer",
+      "name": "Windows beta installer",
       "platform": "Windows 10/11 x64",
       "file": "ZyroClient-Windows-x64-Setup.exe",
       "size": "6.5 MB",
       "url": "https://zyro-downloads.pages.dev/latest/ZyroClient-Windows-x64-Setup.exe"
     },
     {
-      "name": "Linux AppImage",
+      "name": "Linux AppImage beta",
       "platform": "Linux x86_64",
       "file": "ZyroClient.AppImage",
       "size": "9.3 MB",
@@ -32,7 +32,7 @@
   "requirements": "Windows 10/11 x64 and Linux x86_64 packages are published. Distribution-specific compatibility and minimum hardware requirements are still being validated.",
   "knownIssues": "The build is an alpha test release. Back up Minecraft instances and worlds before testing. A matching SHA-256 checksum confirms file integrity only; vulnerability status requires a separate security review.",
   "roadmap": "Compatibility and performance validation and tester feedback are in progress. Verified feature details and stable-release readiness are next.",
-  "faq": "Zyro is a Minecraft launcher written in Rust with a native interface. Current public test packages are for Windows and Linux.",
+  "faq": "Zyro is a Minecraft launcher written in Rust with a native interface. Current public beta packages are for Windows and Linux.",
   "comparison": "Zyro's differentiator is its Rust-based application core and native-interface approach. Prism, MultiMC, Modrinth App and ATLauncher are established alternatives with mature workflows. Zyro has no verified performance comparison and the current feature matrix is still being confirmed.",
   "discord": "https://discord.gg/C6Zd6HZ4ma",
   "feedback": "/community/#feedback",
@@ -45,15 +45,15 @@
   "answers": {
     "chooseWindows": "For Windows 10/11 x64, choose the Windows installer.",
     "chooseLinux": "For Linux x86_64, choose the AppImage, Debian or Arch package.",
-    "chooseUnsupported": "Zyro currently publishes Windows 10/11 x64 and Linux x86_64 packages. This device has no dedicated package.",
-    "chooseUnknown": "Choose a Windows 10/11 x64 or Linux x86_64 package. All four published formats are listed on Downloads.",
+    "chooseUnsupported": "Zyro currently publishes Windows 10/11 x64 and Linux x86_64 beta packages. This device has no dedicated package.",
+    "chooseUnknown": "Choose the Windows 10/11 x64 installer or one of the Linux x86_64 packages. All four published formats are listed on Downloads.",
     "checksum": "Download the SHA-256 manifest and compare the full hash for your package. A match confirms file integrity only; a separate security review assesses software safety.",
     "linuxCompatibility": "Windows 10/11 x64 and Linux x86_64 packages are published. Distribution-specific compatibility and minimum hardware requirements are still being validated.",
     "reportBug": "Use the feedback form to share your OS, what happened and relevant logs. Remove passwords and tokens first.",
     "safety": "The build is an alpha test release. Back up Minecraft instances and worlds before testing. A matching SHA-256 checksum confirms file integrity only; vulnerability status requires a separate security review.",
     "requirements": "Windows 10/11 x64 and Linux x86_64 packages are published. Distribution-specific compatibility and minimum hardware requirements are still being validated.",
     "size": "Windows installer: 6.5 MB. Linux AppImage: 9.3 MB. All four package formats are listed on Downloads.",
-    "download": "Yes. Four public test packages are available: Windows installer, Linux AppImage, Debian package and Arch package.",
+    "download": "Yes. Four public beta packages are available: Windows installer, Linux AppImage, Debian package and Arch package.",
     "fallback": "I can answer from Zyro's published docs only. This question is outside the knowledge base.",
     "unavailable": "Zyro documentation is unavailable. Ask the community."
   }
