@@ -3,22 +3,22 @@
     {
       "key": "launch-screen",
       "src": "/assets/proof/launch-screen.png",
-      "alt": "Zyro Client 0.3.0-alpha.4 launch screen on Windows 11"
+      "alt": "The Play page in Zyro Client 2.0-beta"
     },
     {
       "key": "instance-list",
       "src": "/assets/proof/instance-list.png",
-      "alt": "Zyro Client 0.3.0-alpha.4 instance list on Windows 11"
+      "alt": "The instance grid in Zyro Client 2.0-beta"
     },
     {
       "key": "settings",
       "src": "/assets/proof/settings.png",
-      "alt": "Zyro Client 0.3.0-alpha.4 settings screen on Windows 11"
+      "alt": "The Settings page in Zyro Client 2.0-beta"
     }
   ],
   "video": {
     "src": "/assets/proof/walkthrough.mp4",
     "poster": "/assets/proof/walkthrough-poster.jpg",
-    "alt": "Zyro Client walkthrough: cold start, Play action and Minecraft in-game"
+    "alt": "Zyro Client 2.0-beta walkthrough: Play, instances, a new instance, mods, skins and settings"
   }
 }

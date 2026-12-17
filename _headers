@@ -27,3 +27,15 @@
 
 /data/*
   Cache-Control: no-cache, must-revalidate
+
+/downloads/2.0-beta/*
+  Cache-Control: no-cache, must-revalidate
+
+/assets/v2.css
+  Cache-Control: no-cache, must-revalidate
+
+/assets/v2.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/proof/*
+  Cache-Control: no-cache, must-revalidate

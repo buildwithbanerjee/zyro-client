@@ -1,0 +1,3 @@
+de3554fe37b15d336abd520f8d00f7bcb89e6d812a9c42de2d8a4faf7d14c3fe  ZyroClient-2.0-beta-Linux-x86_64.AppImage
+276ce3c522c4392cbf0c21592f1cf34c95db245cfa2cb077dc7bb4788fca42dc  ZyroClient-2.0-beta-Windows-x64.exe
+82c02f4adf602f9ec2c10be187e5c245c8c32978b832e2b26f490da16ffaaf20  ZyroClient-2.0-beta-macOS-universal.dmg

@@ -1,15 +1,8 @@
-# Owner-supplied product proof
+# Product captures
 
-Place the genuine, unedited Zyro Client captures in this directory when ready:
+Captures of Zyro Client 2.0-beta used on the home page, the 2.0 page and the intro pop-up:
 
-- `launch-screen.png` — launch screen, Zyro 0.3.0-alpha.4, Windows 11.
-- `instance-list.png` — instance list, same build and OS.
-- `settings.png` — settings, same build and OS.
-- `walkthrough.mp4` — muted ~20-second recording: cold start → Play → in-game.
-- `walkthrough-poster.jpg` — genuine 16:9 frame from that recording, used as the video poster.
+- `launch-screen.png`, `instance-list.png`, `settings.png`, `create-instance.png`, `new-instance.png`: screenshots of the launcher (Linux build, sample instances).
+- `walkthrough.mp4` and `walkthrough-poster.jpg`: a 27-second walkthrough recorded from the launcher with an animated cursor. The game launch and the Minecraft window at the end are simulated for the video.
 
-Use genuine Zyro captures only; avoid mockups and screenshots from other launchers. The homepage reads `data/proof-assets.json`, checks each configured asset, and automatically replaces its labelled placeholder when the genuine file is present. Available screenshots open in an accessible lightbox; the video uses muted autoplay with controls.
-
-Add the three screenshots, walkthrough video and poster listed above to activate the live proof components.
-
-TODO(owner): provide a real 1200×630 share card showing the actual launcher UI, then replace the banner-based og:image.
+The home page reads `data/proof-assets.json` and shows each file that is present.
