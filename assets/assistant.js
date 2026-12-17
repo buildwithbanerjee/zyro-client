@@ -4,21 +4,20 @@
  const panel=root.querySelector('.za-panel'),launch=root.querySelector('.za-launch'),close=root.querySelector('.za-close'),form=root.querySelector('.za-form'),input=root.querySelector('input'),messages=root.querySelector('.za-messages');let kb,opened=false;
  const actions={downloads:['Download test builds','/downloads/'],feedback:['Send feedback','/community/#feedback'],discord:['Join Discord','https://discord.gg/C6Zd6HZ4ma']};
  const add=(txt,link)=>{const item=document.createElement('article');item.className='za-message assistant';const p=document.createElement('p');p.textContent=txt;item.append(p);if(link){const a=document.createElement('a');a.className='za-action';a.href=link[1];a.textContent=link[0]+' →';item.append(a)}messages.append(item);messages.scrollTop=messages.scrollHeight};
- const load=async()=>{if(kb)return true;try{const r=await fetch('/data/assistant-kb.json',{cache:'no-cache'});if(!r.ok)throw Error();kb=await r.json();actions.downloads[1]=kb.downloads;actions.feedback[1]=kb.feedback;actions.discord[1]=kb.discord;return true}catch{add('Zyro documentation is unavailable. Ask the community.',actions.discord);return false}};
- const respond=q=>{const s=q.toLowerCase(),p=kb.packages,win=p[0],app=p[1],deb=p[2],arch=p[3];let t,a=actions.downloads;
- if(/which build|which.*download|build do i need/.test(s)){const ua=navigator.userAgent;if(/Windows NT/i.test(ua))t='For Windows 10/11 x64, choose '+win.name+' ('+win.size+').';else if(/Android|iPhone|iPad|Macintosh|Mac OS X/i.test(ua))t='Zyro currently publishes Windows 10/11 x64 and Linux x86_64 packages; this device has no dedicated package.';else if(/Linux|X11/i.test(ua))t='For Linux x86_64, choose '+app.name+' ('+app.size+'), '+deb.name+' or '+arch.name+'.';else t='Choose '+win.platform+' or one of the Linux x86_64 packages. All four formats are listed on Downloads.'}
- else if(/checksum|sha.?256|verify/.test(s))t='Download the SHA-256 manifest and compare the full hash for your package. A match confirms file integrity, not a security audit.';
- else if(/does it work on linux|work on linux|linux support|compatible.*linux/.test(s))t=kb.requirements;
- else if(/install|linux/.test(s)){t='Linux install steps:\nAppImage: '+kb.install.appimage+'\nDebian: '+kb.install.debian+'\nArch: '+kb.install.arch;}
- else if(/bug|broke|feedback|report/.test(s)){t='Use the feedback form to share your OS, what happened and relevant logs. Remove passwords and tokens first.';a=actions.feedback}
- else if(/safe|security/.test(s))t=kb.knownIssues;
- else if(/requirements|compatible|supported|does it work/.test(s))t=kb.requirements;
- else if(/how big|size/.test(s))t='Windows installer: '+win.size+'. Linux AppImage: '+app.size+'. All four package formats are listed on Downloads.';
- else if(/version/.test(s))t='The current public test build is '+kb.version+'.';
- else if(/prism|multimc|modrinth|atlauncher|why/.test(s))t=kb.comparison;
- else if(/download|available/.test(s))t='Yes. '+p.length+' public test packages are available: '+p.map(x=>x.name).join(', ')+'.';
- else {t='I can answer from Zyro\'s published docs only. This question is outside the knowledge base.';a=actions.discord}
- add(t,a)};
+ const load=async()=>{if(kb)return true;try{const r=await fetch('/data/assistant-kb.json',{cache:'no-cache'});if(!r.ok)throw Error();kb=await r.json();actions.downloads[1]=kb.downloads;actions.feedback[1]=kb.feedback;actions.discord[1]=kb.discord;return true}catch{add(kb?.answers?.unavailable||'Zyro documentation is unavailable. Ask the community.',actions.discord);return false}};
+ const respond=q=>{const s=q.toLowerCase(),p=kb.packages,win=p[0],app=p[1],deb=p[2],arch=p[3],a=kb.answers;let t=a.fallback,action=actions.discord;
+ if(/which build|which.*download|build do i need/.test(s)){const ua=navigator.userAgent;if(/Windows NT/i.test(ua))t=a.chooseWindows+' '+win.name+' ('+win.size+').';else if(/Android|iPhone|iPad|Macintosh|Mac OS X/i.test(ua))t=a.chooseUnsupported;else if(/Linux|X11/i.test(ua))t=a.chooseLinux+' '+app.name+' ('+app.size+'), '+deb.name+' or '+arch.name+'.';else t=a.chooseUnknown;action=actions.downloads}
+ else if(/checksum|sha.?256|verify/.test(s)){t=a.checksum;action=actions.downloads}
+ else if(/does it work on linux|work on linux|linux support|compatible.*linux/.test(s)){t=a.linuxCompatibility;action=actions.downloads}
+ else if(/install|linux/.test(s)){t='AppImage: '+kb.install.appimage+'\nDebian: '+kb.install.debian+'\nArch: '+kb.install.arch;action=actions.downloads}
+ else if(/bug|broke|feedback|report/.test(s)){t=a.reportBug;action=actions.feedback}
+ else if(/safe|security/.test(s)){t=a.safety;action=actions.downloads}
+ else if(/requirements|compatible|supported|does it work/.test(s)){t=a.requirements;action=actions.downloads}
+ else if(/how big|size/.test(s)){t=a.size;action=actions.downloads}
+ else if(/version/.test(s)){t='The current public test build is '+kb.version+'.';action=actions.downloads}
+ else if(/prism|multimc|modrinth|atlauncher|why/.test(s)){t=kb.comparison;action=actions.downloads}
+ else if(/download|available/.test(s)){t=a.download;action=actions.downloads}
+ add(t,action)};
  const open=async()=>{panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');launch.setAttribute('aria-expanded','true');close.focus();if(!opened){opened=true;if(await load())add('Answers use Zyro docs.',actions.downloads)}};
  const shut=()=>{panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');launch.setAttribute('aria-expanded','false');launch.focus()};
  launch.addEventListener('click',()=>panel.classList.contains('is-open')?shut():open());close.addEventListener('click',shut);
