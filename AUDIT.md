@@ -81,6 +81,33 @@ This is a source inventory and content audit. No local browser run, 1440px/390px
 
 ---
 
+
+### Current structure and byte inventory — 17 December 2026
+
+The current public content set has five primary pages (Home, Downloads, Roadmap, FAQ, Community), plus three footer-only documents (Privacy, Terms, Media kit) and the branded 404 document. The deleted/merged routes are handled by the redirects file. No template partials or include files exist: each static HTML page contains its own header and footer markup.
+
+| Current file group | Bytes |
+|---|---:|
+| All nine HTML documents (five primary, three footer-only, 404) | 71,456 |
+| assets/style.css | 48,207 |
+| assets/site.js | 4,918 |
+| assets/assistant.js | 5,633 |
+| assets/proof.js | 1,792 |
+| data/assistant-kb.json | 4,045 |
+| data/proof-assets.json | 698 |
+
+Current Pages Function routes are POST /api/feedback and POST /api/track. The old signup and announcement endpoints are absent. Analytics records page views only; no visitor ID or download-click tracking is sent by the browser.
+
+The proof gallery now reads data/proof-assets.json. It checks for each genuine image, poster and video before replacing a placeholder. Available screenshots open in a native accessible dialog; the video uses muted autoplay, inline playback and controls. A live HEAD check returned 404 for all five owner media files, confirming the placeholders remain visible until real files are supplied.
+
+The live SHA-256 verifier's matching logic was tested against the current CDN manifest: a published Windows installer hash correctly resolved to ZyroClient-Windows-x64-Setup.exe. The live manifest returned four package entries.
+
+The latest production deployment at the time of this update completed successfully. HTTP checks returned 200 for the five primary pages, three footer documents, proof loader, proof manifest, assistant bundle and assistant KB. A deliberately missing route returned HTTP 404 with the branded 404 content. Removed Features, Requirements, Platforms, Architecture, Security, About, Status and Changelog routes returned HTTP 301 to their intended destinations.
+
+Static JavaScript parsing passed for site.js, assistant.js, proof.js, feedback.js and track.js (the Pages Function module export was normalized for the parser check). JSON parsing passed for the assistant KB, proof manifest and web manifest. Representative Windows, macOS, Linux and Android user-agent strings mapped to the intended platform branches.
+
+A hosted browser smoke test could not run because the browser worker lacked the Playwright module. Therefore no 1440px/390px visual inspection, live focus-trap test, full DOM interaction test, console-error audit or Lighthouse scores are claimed.
+
 ## Implementation update — 16 December 2026
 
 This section records the current implementation after the re-aim work. The site is NOT declared finished: owner-supplied proof assets and visual/browser/Lighthouse checks remain open.
