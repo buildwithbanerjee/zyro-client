@@ -162,7 +162,14 @@ The primary navigation has five pages. Three additional footer-only documents re
 - faq/index.html: verify like-for-like competitor package sizes, startup measurements, mod support and account capabilities before filling comparison cells.
 - assets/proof/README.md: provide the three screenshots and 20-second walkthrough.
 - Replace the banner-based OG image with a real 1200×630 share card showing the actual launcher UI after those captures exist.
+- Publish a correctly tagged application release (tag must equal Cargo.toml 0.3.0-alpha.4) to refresh the CDN /VERSION endpoint from v0.0.1-test.
 - Confirm the minimum hardware requirements and Linux distribution compatibility from actual testing.
+
+### Release version alignment follow-up
+
+The application source reports Cargo version 0.3.0-alpha.4. The public Scoop manifest has been aligned to that version, uses the verified current latest Windows installer hash, and reads its checkver version from the site's assistant KB. The private launcher release workflow now rejects tags that differ from Cargo.toml and generates the same KB-based Scoop checkver source for future releases.
+
+The CDN's plain-text /VERSION endpoint still returns v0.0.1-test because its last published Pages deployment came from that older release tag. The current website and Scoop manifest no longer use that endpoint. Updating it safely requires a correctly tagged release deployment that republishes the CDN directory; this rebuild did not create or publish a new application release.
 
 ### Deliberately incomplete
 
