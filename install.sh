@@ -67,7 +67,13 @@ printf 'Verified Zyro Client %s (%s).\n' "$VERSION" "$PLATFORM"
 
 if [ "$PLATFORM" = "deb" ]; then
   command -v apt-get >/dev/null 2>&1 || fail "This distribution was identified as Debian/Ubuntu but apt-get is unavailable."
-  sudo apt-get install -y "$TMP/$FILE" || fail "The verified .deb package could not be installed."
+  if [ "$(id -u)" -eq 0 ]; then
+    apt-get install -y "$TMP/$FILE" || fail "The verified .deb package could not be installed."
+  elif command -v sudo >/dev/null 2>&1; then
+    sudo apt-get install -y "$TMP/$FILE" || fail "The verified .deb package could not be installed."
+  else
+    fail "Install sudo or run this installer as root to install the verified .deb package."
+  fi
 else
   mkdir -p "$HOME/.local/bin" || fail "Could not create ~/.local/bin."
   install -m 0755 "$TMP/$FILE" "$HOME/.local/bin/zyro-client" ||
