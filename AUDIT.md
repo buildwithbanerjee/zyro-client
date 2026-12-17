@@ -88,13 +88,14 @@ The current public content set has five primary pages (Home, Downloads, Roadmap,
 
 | Current file group | Bytes |
 |---|---:|
-| All nine HTML documents (five primary, three footer-only, 404) | 71,723 |
+| All nine HTML documents (five primary, three footer-only, 404) | 71,743 |
 | assets/style.css | 48,207 |
 | assets/site.js | 4,838 |
 | assets/assistant.js | 5,633 |
 | assets/proof.js | 1,792 |
-| data/assistant-kb.json | 4,045 |
+| data/assistant-kb.json | 4,116 |
 | data/proof-assets.json | 698 |
+| functions/api/feedback.js | 2,499 |
 
 Current JavaScript module map:
 
@@ -124,7 +125,7 @@ This section records the current implementation after the re-aim work. The site 
 - **Phase 0 — Baseline: complete.** The initial 17 content-route inventory (the audit brief's 16 directory pages plus Home), API routes, JavaScript modules and baseline byte counts are recorded above.
 - **Phase 1 — Proof and positioning: partial.** The hero now identifies the Rust/native launcher, current public test build, supported desktop OS families and package sizes. Three labelled screenshot placeholders, a 20-second video placeholder, the benchmark table, a JSON asset manifest, and an accessible lightbox/video loader are in place. The loader activates only when genuine owner files are uploaded. No synthetic launcher screenshots or invented measurements were added.
 - **Phase 2 — Structure and truth: substantially complete.** Five primary routes remain in navigation: Home, Downloads, Roadmap, FAQ and Community. Privacy, Terms and Media kit remain footer-only documents. Features, Requirements, Platforms, Architecture, Security and About redirect to Home; Status redirects to Downloads; Changelog redirects to Roadmap. Kali references were removed. The version is consistently 0.3.0-alpha.4. The FAQ contains a comparison matrix with only Zyro's currently verifiable fields filled.
-- **Phase 3 — Tester loop: partial.** The post-download feedback form writes to D1, accepts pasted logs or an optional plain-text log attachment (up to 1 MB), and has a 60-second hashed-IP KV throttle. The early-access email collection was removed because no confirmation-email provider is configured. The roadmap contains a factual package-availability entry; owner-supplied release notes are still required. Global site JS is below 5,000 bytes. Obsolete ticker, reading-progress, page-transition, announcement-bar and signup CSS was removed.
+- **Phase 3 — Tester loop: partial.** The post-download feedback form writes to D1, accepts pasted logs or an optional plain-text log attachment (up to 1 MB), and has a 60-second hashed-IP KV throttle. The endpoint retains JSON compatibility for older callers. The early-access email collection was removed because no confirmation-email provider is configured. The roadmap contains a factual package-availability entry; owner-supplied release notes are still required. Global site JS is below 5,000 bytes. Obsolete ticker, reading-progress, page-transition, announcement-bar and signup CSS was removed.
 - **Phase 4 — Hygiene: partial.** Canonicals, Open Graph URL/title/description, Twitter title/description, SoftwareApplication JSON-LD, manifest, sized favicon fallbacks, apple-touch-icon, founder attribution, contact route and a branded 404 page are present. The current OG image is still the existing brand banner; replace it when the owner supplies a real 1200×630 product capture. Revalidation headers cover the assistant, proof loader and data files. The manifest icons are existing app icons.
 - **Phase 5 — Assistant and utility features: partial.** Assistant answers are local and KB-grounded, with four deterministic quick actions, no visible quota, no visitor ID and no model request. The assistant bundle is under 6,000 bytes, loads on idle or first interaction, and now reads answer text from the KB JSON. OS detection/manual override, checksum lookup, Scoop/Linux copy commands and feedback form are implemented. The assistant's answer copy now lives in the KB JSON; browser-level assistant interaction and keyboard/focus behavior still need visual QA. The proof loader's missing-file fallback was checked by static inspection; actual media rendering awaits owner assets.
 
