@@ -108,3 +108,24 @@
 .checksum-panel h3{margin:0 0 4px;font:700 16px Inter}
 .checksum-panel p{margin:0;color:var(--mut);font-size:12px}
 @media(max-width:820px){.install-quick__inner{grid-template-columns:1fr;gap:24px}.download-methods{grid-template-columns:1fr}.checksum-panel{align-items:flex-start;flex-direction:column}}
+
+/* Download page: command drop-downs and macOS builds */
+.dl-platform strong small.dl-tag{margin-left:8px;padding:3px 7px;border:1px solid rgba(231,180,91,.45);border-radius:3px;color:#ffd78e;font:700 9px Inter;letter-spacing:.12em;vertical-align:middle;text-transform:uppercase;font-style:normal}
+.dl-commands summary{display:flex;align-items:center;gap:12px;list-style:none}
+.dl-commands summary::-webkit-details-marker{display:none}
+.dl-commands summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--cy);border-bottom:2px solid var(--cy);transform:rotate(45deg);transition:transform .2s ease}
+.dl-commands[open] summary::after{transform:rotate(-135deg)}
+.dl-commands summary span{color:var(--mut);font-weight:500;font-size:12px}
+.dl-commands .install-command--large:first-child{margin-top:0}
+.dl-commands .download-method h3{margin:0}
+.dl-commands .download-methods{margin-bottom:0}
+.mac-builds{display:grid;grid-template-columns:1fr auto;gap:18px 28px;align-items:center;margin-top:22px;padding:24px;border:1px solid rgba(231,180,91,.32);border-radius:6px;background:rgba(231,180,91,.04)}
+.mac-builds h3{margin:8px 0 0;font:italic 800 26px/1.1 var(--disp);text-transform:uppercase}
+.mac-builds h3 small{font:600 12px Inter;color:#ffd78e;text-transform:none;letter-spacing:0}
+.mac-builds p{margin:10px 0 0;max-width:68ch;color:var(--mut);font-size:13px}
+.mac-builds__meta{font-size:12px!important;color:#8292aa!important}
+.mac-builds a:not(.button){color:var(--cy);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.mac-builds__first{grid-column:1/-1;color:var(--mut);font-size:13px}
+.mac-builds__first summary{cursor:pointer;font:700 12px Inter;color:#e5edf6}
+.mac-builds+.download-endpoint{margin-top:22px}
+@media(max-width:820px){.mac-builds{grid-template-columns:1fr}}
