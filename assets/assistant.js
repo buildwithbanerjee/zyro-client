@@ -16,6 +16,8 @@
  else if(/how big|size/.test(s)){t=a.size;action=actions.downloads}
  else if(/version/.test(s)){t='The current public test build is '+kb.version+'.';action=actions.downloads}
  else if(/prism|multimc|modrinth|atlauncher|why/.test(s)){t=kb.comparison;action=actions.downloads}
+ else if(/roadmap|planned|next release/.test(s)){t=kb.roadmap;action=actions.downloads}
+ else if(/faq|what is zyro|what does zyro/.test(s)){t=kb.faq;action=actions.downloads}
  else if(/download|available/.test(s)){t=a.download;action=actions.downloads}
  add(t,action)};
  const open=async()=>{panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');launch.setAttribute('aria-expanded','true');close.focus();if(!opened){opened=true;if(await load())add('Answers use Zyro docs.',actions.downloads)}};
