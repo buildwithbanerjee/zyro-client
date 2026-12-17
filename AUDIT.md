@@ -164,7 +164,7 @@ The primary navigation has five pages. Three additional footer-only documents re
 - roadmap/index.html:22 — provide verified 0.3.0-alpha.4 product change notes for a feature-level changelog.
 - faq/index.html:19 — verify like-for-like competitor package sizes, startup measurements, mod support and account capabilities before filling the comparison matrix.
 - assets/proof/README.md:15 — provide a genuine 1200×630 share card showing the actual launcher UI, then replace the banner-based og:image.
-- .github/workflows/zyro-build.yml:281–283 and CDN /VERSION — publish a correctly tagged release matching Cargo.toml to refresh the old v0.0.1-test version endpoint.
+- .github/workflows/zyro-build.yml:281–285 and CDN /VERSION — publish a correctly tagged release matching Cargo.toml to refresh the old v0.0.1-test version endpoint.
 
 ### Release version alignment follow-up
 
