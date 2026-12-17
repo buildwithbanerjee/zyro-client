@@ -51,7 +51,7 @@ export async function onRequest({ request, env, params }) {
     ? platform.key + "-" + (version === "latest" ? "latest" : version) + "-sha256"
     : platform.key + "-" + version;
 
-  const value = await env.DOWNLOADS.get(key, checksum ? "text" : "stream");
+  const value = await env.DOWNLOADS.get(key, checksum ? { type: "text" } : { type: "stream" });
   if (value === null) return notFound();
 
   const headers = new Headers(responseHeaders);
