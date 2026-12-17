@@ -6,29 +6,29 @@
       "platform": "Windows 10/11 x64",
       "file": "ZyroClient-Windows-x64-Setup.exe",
       "size": "6.5 MB",
-      "url": "https://zyro-downloads.pages.dev/latest/ZyroClient-Windows-x64-Setup.exe"
+      "url": "https://zyro-client.pages.dev/download/windows"
     },
     {
       "name": "Linux AppImage beta",
       "platform": "Linux x86_64",
       "file": "ZyroClient.AppImage",
       "size": "9.3 MB",
-      "url": "https://zyro-downloads.pages.dev/latest/ZyroClient.AppImage"
+      "url": "https://zyro-client.pages.dev/download/appimage"
     },
     {
       "name": "Debian package",
       "platform": "Ubuntu/Debian amd64",
       "file": "zyro-client_amd64.deb",
-      "url": "https://zyro-downloads.pages.dev/latest/zyro-client_amd64.deb"
+      "url": "https://zyro-client.pages.dev/download/deb"
     },
     {
       "name": "Arch package",
       "platform": "Arch Linux x86_64",
       "file": "zyro-client-x86_64.pkg.tar.zst",
-      "url": "https://zyro-downloads.pages.dev/latest/zyro-client-x86_64.pkg.tar.zst"
+      "url": "https://zyro-client.pages.dev/download/arch"
     }
   ],
-  "checksums": "https://zyro-downloads.pages.dev/latest/checksums.txt",
+  "checksums": "https://zyro-client.pages.dev/api/latest",
   "requirements": "Windows 10/11 x64 and Linux x86_64 packages are published. Distribution-specific compatibility and minimum hardware requirements are still being validated.",
   "knownIssues": "The build is an alpha test release. Back up Minecraft instances and worlds before testing. A matching SHA-256 checksum confirms file integrity only; vulnerability status requires a separate security review.",
   "roadmap": "Compatibility and performance validation and tester feedback are in progress. Verified feature details and stable-release readiness are next.",
