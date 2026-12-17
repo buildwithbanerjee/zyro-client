@@ -96,6 +96,12 @@ The current public content set has five primary pages (Home, Downloads, Roadmap,
 | data/assistant-kb.json | 4,045 |
 | data/proof-assets.json | 698 |
 
+Current JavaScript module map:
+
+- assets/site.js: responsive navigation, feedback form submission, FAQ search, changelog filter, Windows/macOS/Linux/other user-agent detection and manual override, clipboard actions, SHA-256 manifest matching, anonymous page-view beacon, and idle/interaction loading of the assistant.
+- assets/assistant.js: KB fetch on open, four deterministic quick actions, KB-only answer routing, action links, keyboard close, focus trapping and live response announcements.
+- assets/proof.js: proof manifest loading, same-origin asset existence checks, screenshot activation and native dialog lightbox, and muted video activation when both video and poster exist.
+
 Current Pages Function routes are POST /api/feedback and POST /api/track. The old signup and announcement endpoints are absent. Analytics records page views only; no visitor ID or download-click tracking is sent by the browser.
 
 The proof gallery now reads data/proof-assets.json. It checks for each genuine image, poster and video before replacing a placeholder. Available screenshots open in a native accessible dialog; the video uses muted autoplay, inline playback and controls. A live HEAD check returned 404 for all five owner media files, confirming the placeholders remain visible until real files are supplied.
