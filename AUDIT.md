@@ -112,6 +112,7 @@ The latest production deployment at the time of this update completed successful
 
 Static JavaScript parsing passed for site.js, assistant.js, proof.js, feedback.js and track.js (the Pages Function module export was normalized for the parser check). JSON parsing passed for the assistant KB, proof manifest and web manifest. Representative Windows, macOS, Linux and Android user-agent strings mapped to the intended platform branches.
 
+Static content/accessibility checks also passed: each of the five primary pages has exactly one primary Download CTA; all nine HTML documents have a skip link, canonical URL, Open Graph URL, Twitter title/description, manifest and apple-touch-icon; all 28 page images have alt attributes (decorative images use empty alt text). The body-copy scan found zero sentences containing “not”. The shared stylesheet includes visible keyboard focus and reduced-motion rules. The cyan token (#00C9F2) against obsidian (#03050D) measures 10.31:1 contrast.
 A hosted browser smoke test could not run because the browser worker lacked the Playwright module. Therefore no 1440px/390px visual inspection, live focus-trap test, full DOM interaction test, console-error audit or Lighthouse scores are claimed.
 
 ## Implementation update — 16 December 2026
