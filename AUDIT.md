@@ -88,7 +88,7 @@ The current public content set has five primary pages (Home, Downloads, Roadmap,
 
 | Current file group | Bytes |
 |---|---:|
-| All nine HTML documents (five primary, three footer-only, 404) | 71,743 |
+| All nine HTML documents (five primary, three footer-only, 404) | 71,757 |
 | assets/style.css | 48,207 |
 | assets/site.js | 4,838 |
 | assets/assistant.js | 5,633 |
