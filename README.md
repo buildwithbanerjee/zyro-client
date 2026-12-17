@@ -15,14 +15,9 @@ Cloudflare Pages Git integration: no build command, output directory `.` (reposi
 
 The website serves Windows, Arch, Debian and AppImage downloads from the `DOWNLOADS` KV binding on the existing `zyro-client` Pages project. The KV namespace is `zyro-downloads` (ID: `224d52ce8f964507be6887ad394181e7`).
 
-### One-time Pages binding
+### Pages binding
 
-In Cloudflare Dashboard, open **Workers & Pages → zyro-client → Settings → Functions → KV namespace bindings** and add:
-
-- Variable name: `DOWNLOADS`
-- KV namespace: `zyro-downloads`
-
-Save the setting and let the next Pages deployment publish the Functions. This repository does not currently use a Wrangler configuration file, so the binding is managed in the existing Pages project settings.
+The `DOWNLOADS` binding has already been added to both production and preview deployments of the existing `zyro-client` Pages project. The existing `ANNOUNCEMENTS`, `RATE_LIMITS` and `DB` bindings were preserved. This repository does not use a Wrangler configuration file, so the binding is managed in the Pages project settings.
 
 ### Launcher repository CI
 
