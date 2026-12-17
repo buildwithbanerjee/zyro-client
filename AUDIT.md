@@ -107,6 +107,8 @@ Current Pages Function routes are POST /api/feedback (OS, issue, optional pasted
 
 The proof gallery now reads data/proof-assets.json. It checks for each genuine image, poster and video before replacing a placeholder. Available screenshots open in a native accessible dialog; the video uses muted autoplay, inline playback and controls. A live HEAD check returned 404 for all five owner media files, confirming the placeholders remain visible until real files are supplied.
 
+The feedback endpoint was smoke-tested without writing a valid report: empty JSON returned 400, a short multipart issue returned 400, an executable attachment returned 400, and a permitted .txt attachment passed file-type validation before the short-issue check returned 400.
+
 The live SHA-256 verifier's matching logic was tested against the current CDN manifest: a published Windows installer hash correctly resolved to ZyroClient-Windows-x64-Setup.exe. The live manifest returned four package entries.
 
 The latest production deployment at the time of this update completed successfully. HTTP checks returned 200 for the five primary pages, three footer documents, proof loader, proof manifest, assistant bundle and assistant KB. A deliberately missing route returned HTTP 404 with the branded 404 content. Removed Features, Requirements, Platforms, Architecture, Security, About, Status and Changelog routes returned HTTP 301 to their intended destinations.
