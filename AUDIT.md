@@ -180,3 +180,20 @@ The CDN's plain-text /VERSION endpoint still returns v0.0.1-test because its las
 - The comparison matrix is intentionally sparse until each field can be verified.
 - Real screenshots/video, OG product art, Lighthouse scores and visual QA are still outstanding. The implementation should not be described as production-ready until those checks and owner assets are complete.
 NaN
+
+## Follow-up — 17 December 2026
+
+The following changes supersede the earlier open items where noted:
+
+- The product captures are now committed under `assets/proof/`: five static PNG screenshots, a walkthrough poster and a 27-second MP4 screen recording. The root homepage renders the PNGs as ordinary static images and the MP4 as a separate walkthrough player. The recording contains an animated cursor; the final game launch is simulated, as documented in `assets/proof/README.md`.
+- The root homepage now links to the 2.0 preview and loads the walkthrough player. The video remains distinct from the static screenshot gallery.
+- The `/2.0/` page was being intercepted by three stale redirect rules that sent it to Downloads, despite the page being present in the repository and sitemap. Those rules have been removed. The page now labels 2.0 as a source preview, links download buttons to the current public build, and clarifies that macOS packaging is experimental with no official installer.
+- The current public package remains `0.3.0-alpha.4`; the launcher source on `main` is now `2.0.0-beta`. The 2.0 merge's Windows/Linux CI run completed successfully, but no 2.0 release has been published. The website and download labels intentionally continue to identify the currently published package until a matching release is created.
+- The Scoop manifest now pins the currently published Windows artifact at `/releases/v0.0.1-test/` instead of the mutable `/latest/` path. Its package version remains `0.3.0-alpha.4`, matching the binary's Cargo package version at that release. The launcher release workflow now writes the package version (without the tag prefix) to the CDN `/VERSION` file and generates future Scoop manifests with versioned artifact URLs and `/VERSION` checkver metadata. The current CDN deployment still contains the older version file until the next tagged release is published.
+- The launcher README's release-stage table and download FAQ now reflect the public Windows/Linux beta and distinguish it from the unpublished 2.0 source.
+
+### Remaining verification
+
+- The repository changes are committed, but Cloudflare Pages deployment and a live browser pass could not be confirmed from this audit. Verify `/`, `/2.0/`, and `/downloads/` after the Pages deployment.
+- Visual QA at desktop and mobile widths, browser console checks, keyboard/focus testing, Lighthouse and direct download/checksum verification remain outstanding.
+- A 1200×630 product-specific social preview image and repeatable performance measurements remain owner-supplied items.
