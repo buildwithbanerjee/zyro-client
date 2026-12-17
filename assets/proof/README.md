@@ -11,3 +11,5 @@ Place the genuine, unedited Zyro Client captures in this directory when ready:
 Do not create illustrative mockups or use screenshots from another launcher. The homepage reads `data/proof-assets.json`, checks each configured asset, and automatically replaces its labelled placeholder when the genuine file is present. Available screenshots open in an accessible lightbox; the video uses muted autoplay with controls.
 
 Add the three screenshots, walkthrough video and poster listed above to activate the live proof components.
+
+TODO(owner): provide a real 1200×630 share card showing the actual launcher UI, then replace the banner-based og:image.
