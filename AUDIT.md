@@ -92,7 +92,7 @@ This section records the current implementation after the re-aim work. The site 
 - **Phase 2 — Structure and truth: substantially complete.** Five primary routes remain in navigation: Home, Downloads, Roadmap, FAQ and Community. Privacy, Terms and Media kit remain footer-only documents. Features, Requirements, Platforms, Architecture, Security and About redirect to Home; Status redirects to Downloads; Changelog redirects to Roadmap. Kali references were removed. The version is consistently 0.3.0-alpha.4. The FAQ contains a comparison matrix with only Zyro's currently verifiable fields filled.
 - **Phase 3 — Tester loop: partial.** The post-download feedback form writes to D1 and has a 60-second hashed-IP KV throttle. The early-access email collection was removed because no confirmation-email provider is configured. The roadmap contains a factual package-availability entry; owner-supplied release notes are still required. Global site JS is below 5,000 bytes. Obsolete ticker, reading-progress, page-transition, announcement-bar and signup CSS was removed.
 - **Phase 4 — Hygiene: partial.** Canonicals, Open Graph URL/title/description, Twitter title/description, SoftwareApplication JSON-LD, manifest, sized favicon fallbacks, apple-touch-icon, founder attribution, contact route and a branded 404 page are present. The current OG image is still the existing brand banner; replace it when the owner supplies a real 1200×630 product capture. The manifest icons are existing app icons.
-- **Phase 5 — Assistant and utility features: partial.** Assistant answers are local and KB-grounded, with four deterministic quick actions, no visible quota, no visitor ID and no model request. The assistant bundle is under 6,000 bytes and loads on idle or first interaction. OS detection/manual override, checksum lookup, Scoop/Linux copy commands and feedback form are implemented. Browser-level assistant interaction and keyboard/focus behavior still need visual QA.
+- **Phase 5 — Assistant and utility features: partial.** Assistant answers are local and KB-grounded, with four deterministic quick actions, no visible quota, no visitor ID and no model request. The assistant bundle is under 6,000 bytes and loads on idle or first interaction. OS detection/manual override, checksum lookup, Scoop/Linux copy commands and feedback form are implemented. The assistant's answer copy now lives in the KB JSON; browser-level assistant interaction and keyboard/focus behavior still need visual QA.
 
 ### Current asset sizes
 
@@ -100,13 +100,13 @@ Measured from GitHub tree blob sizes on the main branch:
 
 | Asset | Baseline | Current |
 |---|---:|---:|
-| assets/site.js | 17,231 bytes | 4,936 bytes |
-| assets/style.css | 44,812 bytes | 47,244 bytes |
-| assets/assistant.js | Not separately measured in baseline | 5,897 bytes |
+| assets/site.js | 17,231 bytes | 4,918 bytes |
+| assets/style.css | 44,812 bytes | 47,238 bytes |
+| assets/assistant.js | Not separately measured in baseline | 5,458 bytes |
 
 The global bundle is below the 5,000-byte target. CSS grew by 2,432 bytes net after adding proof, comparison, form and accessibility styles while removing obsolete chrome. The assistant is a separate 5,897-byte bundle.
 
-The primary navigation has five pages. Three additional footer-only documents remain (Privacy, Terms and Media kit), as required by the work order. The body copy scan across those pages and the 404 document found **zero sentences containing “not”**.
+The primary navigation has five pages. Three additional footer-only documents remain (Privacy, Terms and Media kit), as required by the work order. The body copy scan across Home, Downloads, Roadmap, FAQ, Community, Privacy, Terms, Media kit and the 404 document found **zero sentences containing “not”**.
 
 ### Validation actually performed
 
@@ -116,7 +116,7 @@ The primary navigation has five pages. Three additional footer-only documents re
 - All four package URLs and the checksum manifest returned HTTP 200 from the downloads CDN. The live manifest contains SHA-256 entries for all four packages.
 - Feedback API validation returned HTTP 400 for an empty payload. A valid smoke-test report returned HTTP 201 with the expected confirmation. The exact temporary test row was deleted from D1 and a follow-up count returned zero.
 - The first feedback test exposed a Cloudflare KV TTL issue: 30 seconds is below the supported minimum. The rate limit and privacy notice now use 60 seconds.
-- A mobile screenshot capture was requested from the hosted browser service, but no reliable interactive browser session was available for a full visual review. No claim is made for 1440px/390px visual QA, console-error checks, keyboard/focus testing, Lighthouse scores, or actual device testing.
+- A hosted browser run was attempted, but its execution environment lacked the Playwright module. No full visual review was completed. No claim is made for 1440px/390px visual QA, console-error checks, keyboard/focus testing, Lighthouse scores, or actual device testing.
 - CDN availability was checked with HEAD requests. Full installer downloads and checksum recomputation against the downloaded binaries were not performed.
 
 ### Remaining TODO(owner)
