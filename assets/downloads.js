@@ -2,6 +2,13 @@
 (function () {
   'use strict';
   function ready() {
+    var versionBadge = document.querySelector('.v2-badge');
+    fetch('/api/latest', { cache: 'no-store' }).then(function (response) {
+      if (!response.ok) throw new Error('Release metadata unavailable');
+      return response.json();
+    }).then(function (metadata) {
+      if (versionBadge && metadata.version) versionBadge.textContent = 'Zyro Client ' + metadata.version;
+    }).catch(function () {});
     var main = document.querySelector('[data-dl-main]');
     if (!main) return;
     var ua = navigator.userAgent;
