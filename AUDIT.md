@@ -155,15 +155,13 @@ The primary navigation has five pages. Three additional footer-only documents re
 
 ### Remaining TODO(owner)
 
-- index.html: supply genuine launch-screen, instance-list and settings screenshots for Zyro 0.3.0-alpha.4 on Windows 11; supply the muted 20-second cold-start → Play → in-game video and poster.
-- index.html: measure cold start and idle RAM on a named machine; include CPU, RAM, OS and storage. The installer sizes are already shown.
-- index.html: confirm exactly which instance-management, Microsoft-authentication, Java-installation and mod-loader features ship in 0.3.0-alpha.4.
-- roadmap/index.html: supply verified 0.3.0-alpha.4 product change notes for a feature-level changelog entry.
-- faq/index.html: verify like-for-like competitor package sizes, startup measurements, mod support and account capabilities before filling comparison cells.
-- assets/proof/README.md: provide the three screenshots and 20-second walkthrough.
-- Replace the banner-based OG image with a real 1200×630 share card showing the actual launcher UI after those captures exist.
-- Publish a correctly tagged application release (tag must equal Cargo.toml 0.3.0-alpha.4) to refresh the CDN /VERSION endpoint from v0.0.1-test.
-- Confirm the minimum hardware requirements and Linux distribution compatibility from actual testing.
+- index.html:19 — upload the genuine launch-screen, instance-list and settings captures plus the muted 20-second walkthrough and poster. The proof loader is wired and placeholders remain until files exist.
+- index.html:21 — provide a named test machine (CPU, RAM, OS, storage) and cold-start/idle-RAM measurements.
+- index.html:23 — validate minimum hardware and Ubuntu/Fedora/Arch compatibility; confirm shipped instance management, Microsoft authentication, Java installation and mod-loader support.
+- roadmap/index.html:22 — provide verified 0.3.0-alpha.4 product change notes for a feature-level changelog.
+- faq/index.html:19 — verify like-for-like competitor package sizes, startup measurements, mod support and account capabilities before filling the comparison matrix.
+- assets/proof/README.md:15 — provide a genuine 1200×630 share card showing the actual launcher UI, then replace the banner-based og:image.
+- .github/workflows/zyro-build.yml:281–283 and CDN /VERSION — publish a correctly tagged release matching Cargo.toml to refresh the old v0.0.1-test version endpoint.
 
 ### Release version alignment follow-up
 
