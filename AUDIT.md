@@ -179,3 +179,4 @@ The CDN's plain-text /VERSION endpoint still returns v0.0.1-test because its las
 - Email collection remains disabled until an owner-supplied confirmation-email provider is configured.
 - The comparison matrix is intentionally sparse until each field can be verified.
 - Real screenshots/video, OG product art, Lighthouse scores and visual QA are still outstanding. The implementation should not be described as production-ready until those checks and owner assets are complete.
+NaN
