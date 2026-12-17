@@ -38,16 +38,16 @@
   "feedback": "/community/#feedback",
   "downloads": "/downloads/",
   "install": {
-    "appimage": "chmod +x ZyroClient.AppImage\n./ZyroClient.AppImage",
-    "debian": "sudo apt install ./zyro-client_amd64.deb",
-    "arch": "sudo pacman -U ./zyro-client-x86_64.pkg.tar.zst"
+    "appimage": "curl -fL https://zyro-client.pages.dev/download/appimage -o ZyroClient.AppImage\nH=$(curl -fsSL https://zyro-client.pages.dev/download/appimage/sha256)\nprintf '%s  %s\\n' \"$H\" ZyroClient.AppImage | sha256sum -c -\nchmod +x ZyroClient.AppImage\n./ZyroClient.AppImage",
+    "debian": "curl -fL https://zyro-client.pages.dev/download/deb -o zyro-client_amd64.deb\nH=$(curl -fsSL https://zyro-client.pages.dev/download/deb/sha256)\nprintf '%s  %s\\n' \"$H\" zyro-client_amd64.deb | sha256sum -c -\nsudo apt install ./zyro-client_amd64.deb",
+    "arch": "curl -fL https://zyro-client.pages.dev/download/arch -o zyro-client-x86_64.pkg.tar.zst\nH=$(curl -fsSL https://zyro-client.pages.dev/download/arch/sha256)\nprintf '%s  %s\\n' \"$H\" zyro-client-x86_64.pkg.tar.zst | sha256sum -c -\nsudo pacman -U ./zyro-client-x86_64.pkg.tar.zst"
   },
   "answers": {
     "chooseWindows": "For Windows 10/11 x64, choose the Windows installer.",
     "chooseLinux": "For Linux x86_64, choose the AppImage, Debian or Arch package.",
     "chooseUnsupported": "Zyro currently publishes Windows 10/11 x64 and Linux x86_64 beta packages. This device has no dedicated package.",
     "chooseUnknown": "Choose the Windows 10/11 x64 installer or one of the Linux x86_64 packages. All four published formats are listed on Downloads.",
-    "checksum": "Download the SHA-256 manifest and compare the full hash for your package. A match confirms file integrity only; a separate security review assesses software safety.",
+    "checksum": "The /api/latest endpoint lists the current release SHA-256 hashes. For a version-pinned download, compare /download/<os>/<version>/sha256 with your downloaded file using sha256sum.",
     "linuxCompatibility": "Windows 10/11 x64 and Linux x86_64 packages are published. Distribution-specific compatibility and minimum hardware requirements are still being validated.",
     "reportBug": "Use the feedback form to share your OS, what happened and relevant logs. Remove passwords and tokens first.",
     "safety": "The build is an alpha test release. Back up Minecraft instances and worlds before testing. A matching SHA-256 checksum confirms file integrity only; vulnerability status requires a separate security review.",
