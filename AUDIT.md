@@ -88,11 +88,11 @@ This section records the current implementation after the re-aim work. The site 
 ### Phase status
 
 - **Phase 0 — Baseline: complete.** The initial 17 content-route inventory (the audit brief's 16 directory pages plus Home), API routes, JavaScript modules and baseline byte counts are recorded above.
-- **Phase 1 — Proof and positioning: partial.** The hero now identifies the Rust/native launcher, current public test build, supported desktop OS families and package sizes. Three labelled screenshot placeholders, a 20-second video placeholder and the benchmark table are in place. No synthetic launcher screenshots or invented measurements were added.
+- **Phase 1 — Proof and positioning: partial.** The hero now identifies the Rust/native launcher, current public test build, supported desktop OS families and package sizes. Three labelled screenshot placeholders, a 20-second video placeholder, the benchmark table, a JSON asset manifest, and an accessible lightbox/video loader are in place. The loader activates only when genuine owner files are uploaded. No synthetic launcher screenshots or invented measurements were added.
 - **Phase 2 — Structure and truth: substantially complete.** Five primary routes remain in navigation: Home, Downloads, Roadmap, FAQ and Community. Privacy, Terms and Media kit remain footer-only documents. Features, Requirements, Platforms, Architecture, Security and About redirect to Home; Status redirects to Downloads; Changelog redirects to Roadmap. Kali references were removed. The version is consistently 0.3.0-alpha.4. The FAQ contains a comparison matrix with only Zyro's currently verifiable fields filled.
 - **Phase 3 — Tester loop: partial.** The post-download feedback form writes to D1 and has a 60-second hashed-IP KV throttle. The early-access email collection was removed because no confirmation-email provider is configured. The roadmap contains a factual package-availability entry; owner-supplied release notes are still required. Global site JS is below 5,000 bytes. Obsolete ticker, reading-progress, page-transition, announcement-bar and signup CSS was removed.
-- **Phase 4 — Hygiene: partial.** Canonicals, Open Graph URL/title/description, Twitter title/description, SoftwareApplication JSON-LD, manifest, sized favicon fallbacks, apple-touch-icon, founder attribution, contact route and a branded 404 page are present. The current OG image is still the existing brand banner; replace it when the owner supplies a real 1200×630 product capture. The manifest icons are existing app icons.
-- **Phase 5 — Assistant and utility features: partial.** Assistant answers are local and KB-grounded, with four deterministic quick actions, no visible quota, no visitor ID and no model request. The assistant bundle is under 6,000 bytes and loads on idle or first interaction. OS detection/manual override, checksum lookup, Scoop/Linux copy commands and feedback form are implemented. The assistant's answer copy now lives in the KB JSON; browser-level assistant interaction and keyboard/focus behavior still need visual QA.
+- **Phase 4 — Hygiene: partial.** Canonicals, Open Graph URL/title/description, Twitter title/description, SoftwareApplication JSON-LD, manifest, sized favicon fallbacks, apple-touch-icon, founder attribution, contact route and a branded 404 page are present. The current OG image is still the existing brand banner; replace it when the owner supplies a real 1200×630 product capture. Revalidation headers cover the assistant, proof loader and data files. The manifest icons are existing app icons.
+- **Phase 5 — Assistant and utility features: partial.** Assistant answers are local and KB-grounded, with four deterministic quick actions, no visible quota, no visitor ID and no model request. The assistant bundle is under 6,000 bytes, loads on idle or first interaction, and now reads answer text from the KB JSON. OS detection/manual override, checksum lookup, Scoop/Linux copy commands and feedback form are implemented. The assistant's answer copy now lives in the KB JSON; browser-level assistant interaction and keyboard/focus behavior still need visual QA. The proof loader's missing-file fallback was checked by static inspection; actual media rendering awaits owner assets.
 
 ### Current asset sizes
 
@@ -101,8 +101,8 @@ Measured from GitHub tree blob sizes on the main branch:
 | Asset | Baseline | Current |
 |---|---:|---:|
 | assets/site.js | 17,231 bytes | 4,918 bytes |
-| assets/style.css | 44,812 bytes | 47,238 bytes |
-| assets/assistant.js | Not separately measured in baseline | 5,458 bytes |
+| assets/style.css | 44,812 bytes | 48,207 bytes |
+| assets/assistant.js | Not separately measured in baseline | 5,633 bytes |
 
 The global bundle is below the 5,000-byte target. CSS grew by 2,432 bytes net after adding proof, comparison, form and accessibility styles while removing obsolete chrome. The assistant is a separate 5,897-byte bundle.
 
