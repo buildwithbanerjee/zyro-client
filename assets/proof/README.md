@@ -8,7 +8,7 @@ Place the genuine, unedited Zyro Client captures in this directory when ready:
 - `walkthrough.mp4` — muted ~20-second recording: cold start → Play → in-game.
 - `walkthrough-poster.jpg` — genuine 16:9 frame from that recording, used as the video poster.
 
-Do not create illustrative mockups or use screenshots from another launcher. The homepage reads `data/proof-assets.json`, checks each configured asset, and automatically replaces its labelled placeholder when the genuine file is present. Available screenshots open in an accessible lightbox; the video uses muted autoplay with controls.
+Use genuine Zyro captures only; avoid mockups and screenshots from other launchers. The homepage reads `data/proof-assets.json`, checks each configured asset, and automatically replaces its labelled placeholder when the genuine file is present. Available screenshots open in an accessible lightbox; the video uses muted autoplay with controls.
 
 Add the three screenshots, walkthrough video and poster listed above to activate the live proof components.
 
