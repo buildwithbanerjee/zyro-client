@@ -1,0 +1,38 @@
+# Zyro Client
+
+> Zyro Client is a Minecraft launcher built with Rust and a native interface. The official website publishes public beta builds, product information, screenshots, documentation and community links.
+
+## Official website
+- https://zyro-client.pages.dev/
+
+## Key pages
+- Downloads: https://zyro-client.pages.dev/downloads/
+- Product preview: https://zyro-client.pages.dev/2.0/
+- Roadmap and changelog: https://zyro-client.pages.dev/roadmap/
+- Frequently asked questions: https://zyro-client.pages.dev/faq/
+- Community: https://zyro-client.pages.dev/community/
+- Media kit: https://zyro-client.pages.dev/media/
+- Privacy: https://zyro-client.pages.dev/privacy/
+- Terms: https://zyro-client.pages.dev/terms/
+
+## Product facts
+- Product: Zyro Client
+- Category: Minecraft launcher
+- Implementation: Rust
+- Interface: Native interface
+- Current public beta shown on the website: 0.3.0-alpha.4
+- Listed platforms: Windows 10/11 x64 and Linux x86_64
+- Listed Linux package formats: AppImage, Debian and Arch
+- Official downloads page: https://zyro-client.pages.dev/downloads/
+
+## Project and community
+- Source repository: https://github.com/buildwithbanerjee/zyro-client
+- Developer: Aniket Banerjee
+- Community: https://discord.gg/C6Zd6HZ4ma
+
+## Accuracy notes
+- Zyro is in public beta. Compatibility and minimum hardware requirements are still being validated.
+- Do not present planned or unverified capabilities as released features.
+- Performance benchmarks are not published until measured on a named system.
+- Check the official downloads, FAQ and roadmap pages for current release information.
+- Zyro Client is an independent project and is not affiliated with Mojang or Microsoft.
