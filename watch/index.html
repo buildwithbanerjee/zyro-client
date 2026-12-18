@@ -4,57 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#03050D">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<meta name="description" content="Watch the official Zyro Client video walkthrough. See the Rust-based Minecraft launcher's interface, instance workspace and settings in a recorded demonstration.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="description" content="Watch videos from the Zyro creator network. Only uploads tagged #zyro-client from approved channels appear in the official Zyro Watch feed.">
 <meta name="author" content="Aniket Banerjee">
-<title>Zyro Client Video Walkthrough | Official Demo</title>
+<title>Zyro Watch | Official Video Hub</title>
 <link rel="canonical" href="https://zyro-client.pages.dev/watch/">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/app-icon-32.png">
 <link rel="stylesheet" href="/assets/style.css?v=zyro-dock-2">
 <link rel="stylesheet" href="/assets/v2.css?v=zyro-2-beta-1">
 <meta property="og:site_name" content="Zyro Client">
-<meta property="og:type" content="video.other">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://zyro-client.pages.dev/watch/">
-<meta property="og:title" content="Zyro Client Video Walkthrough | Official Demo">
-<meta property="og:description" content="Watch a recorded walkthrough of the Zyro Client Minecraft launcher interface.">
+<meta property="og:title" content="Zyro Watch | Official Video Hub">
+<meta property="og:description" content="Approved videos from the Zyro creator network, filtered by #zyro-client.">
 <meta property="og:image" content="https://zyro-client.pages.dev/assets/brand/banner-16x9.jpg">
-<meta name="twitter:card" content="player">
-<meta name="twitter:title" content="Zyro Client Video Walkthrough">
-<meta name="twitter:description" content="A recorded demonstration of the Zyro Client launcher interface.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zyro Watch | Official Video Hub">
+<meta name="twitter:description" content="Approved videos from the Zyro creator network, filtered by #zyro-client.">
 <meta name="twitter:image" content="https://zyro-client.pages.dev/assets/brand/banner-16x9.jpg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "@id": "https://zyro-client.pages.dev/watch/#video",
-  "name": "Zyro Client Official Video Walkthrough",
-  "description": "A recorded walkthrough of Zyro Client, a Minecraft launcher built with Rust and a native interface. The video demonstrates the launcher interface, sample instances and settings. The game launch and Minecraft window shown at the end are simulated for the video.",
-  "thumbnailUrl": [
-    "https://zyro-client.pages.dev/assets/brand/banner-16x9.jpg"
-  ],
-  "contentUrl": "https://zyro-client.pages.dev/assets/proof/walkthrough.mp4",
-  "embedUrl": "https://zyro-client.pages.dev/watch/",
-  "inLanguage": "en",
-  "publisher": {
-    "@type": "Organization",
-    "name": "Zyro Client",
-    "url": "https://zyro-client.pages.dev/"
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://zyro-client.pages.dev/watch/"
-  }
-}
-</script>
 <style>
-.watch-page{max-width:1120px;margin:0 auto;padding:clamp(3rem,8vw,7rem) 1.25rem}
-.watch-heading{max-width:760px;margin-bottom:2rem}
-.watch-heading h1{font-size:clamp(2.4rem,7vw,5.5rem);line-height:.98;margin:.5rem 0 1rem}
-.watch-heading p{max-width:680px;line-height:1.7}
-.watch-player{width:100%;display:block;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;aspect-ratio:16/9}
-.watch-player video{display:block;width:100%;height:100%;object-fit:contain}
-.watch-caption{max-width:850px;line-height:1.75;margin:1.5rem 0 2rem}
-.watch-actions{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center}
+.watch-page{max-width:1180px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 1.25rem 5rem}
+.watch-heading{max-width:800px;margin-bottom:2.5rem}.watch-heading h1{font-size:clamp(2.8rem,8vw,6rem);line-height:.95;margin:.55rem 0 1rem;letter-spacing:-.045em}.watch-heading p{max-width:680px;line-height:1.7;color:rgba(255,255,255,.68)}
+.watch-kicker{display:flex;align-items:center;gap:.65rem;color:#9ba8c7;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}.watch-dot{width:7px;height:7px;border-radius:50%;background:#70e0b1;box-shadow:0 0 14px #70e0b1}
+.watch-feature{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,.8fr);gap:1.5rem;align-items:stretch;margin:2rem 0 3.5rem}
+.watch-screen{background:#05070d;border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;aspect-ratio:16/9;position:relative}.watch-screen iframe{width:100%;height:100%;border:0;display:block}.watch-empty{height:100%;min-height:220px;display:grid;place-items:center;text-align:center;padding:2rem;color:rgba(255,255,255,.62);background:radial-gradient(ellipse at 50% 40%,rgba(74,103,170,.18),transparent 65%),#05070d}
+.watch-feature-copy{padding:1.5rem;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;justify-content:center}.watch-feature-copy h2{font-size:1.55rem;line-height:1.2;margin:.7rem 0}.watch-feature-copy p{color:rgba(255,255,255,.62);line-height:1.65;font-size:.92rem}.watch-pill{display:inline-flex;align-self:flex-start;border:1px solid rgba(116,190,255,.3);color:#9bd0ff;border-radius:99px;padding:.35rem .65rem;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.watch-feed-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.25rem}.watch-feed-head h2{font-size:clamp(1.7rem,4vw,2.6rem);margin:.35rem 0}.watch-feed-head p{color:rgba(255,255,255,.55);font-size:.85rem}
+.watch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.watch-card{appearance:none;text-align:left;color:inherit;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:0;overflow:hidden;cursor:pointer;transition:border-color .18s,transform .18s}.watch-card:hover,.watch-card[aria-pressed=true]{border-color:rgba(126,180,255,.7);transform:translateY(-2px)}.watch-thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#080b14}.watch-card-body{display:block;padding:1rem}.watch-card-title{display:block;font-weight:650;line-height:1.4;margin-bottom:.55rem}.watch-card-meta{display:flex;justify-content:space-between;gap:.5rem;color:rgba(255,255,255,.52);font-size:.75rem}.watch-status{padding:1.5rem;border:1px dashed rgba(255,255,255,.2);border-radius:12px;color:rgba(255,255,255,.65);line-height:1.6}.watch-note{margin-top:2rem;color:rgba(255,255,255,.45);font-size:.8rem;line-height:1.7}.watch-note code{color:#b9d8ff}
+@media(max-width:800px){.watch-feature{grid-template-columns:1fr}.watch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.watch-grid{grid-template-columns:1fr}.watch-feed-head{display:block}}
 </style>
 </head>
 <body>
@@ -63,33 +41,85 @@
   <div class="wrap nav">
     <a class="brand" href="/" aria-label="Zyro Client home"><img src="/assets/zyro-mark-sm.png" alt=""><span>ZYRO<small>CLIENT</small></span></a>
     <nav class="navlinks" aria-label="Main navigation">
-      <a href="/">Home</a><a href="/2.0/">2.0 Preview</a><a href="/downloads/">Downloads</a><a href="/roadmap/">Roadmap</a><a href="/faq/">FAQ</a><a href="/community/">Community</a>
+      <a href="/">Home</a><a href="/2.0/">2.0 Preview</a><a href="/downloads/">Downloads</a><a href="/roadmap/">Roadmap</a><a href="/watch/" aria-current="page">Watch</a><a href="/faq/">FAQ</a><a href="/community/">Community</a>
     </nav>
     <a class="navcta" href="/downloads/">Download <span>↓</span></a>
     <button class="menu" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
   </div>
   <nav class="mobile-nav" aria-label="Mobile navigation">
-    <a href="/">Home</a><a href="/2.0/">2.0 Preview</a><a href="/downloads/">Downloads</a><a href="/roadmap/">Roadmap</a><a href="/faq/">FAQ</a><a href="/community/">Community</a>
+    <a href="/">Home</a><a href="/2.0/">2.0 Preview</a><a href="/downloads/">Downloads</a><a href="/roadmap/">Roadmap</a><a href="/watch/">Watch</a><a href="/faq/">FAQ</a><a href="/community/">Community</a>
   </nav>
 </header>
 <main id="main" class="watch-page">
   <div class="watch-heading">
-    <div class="section-index">ZYRO CLIENT / VIDEO WALKTHROUGH</div>
-    <h1>See Zyro in action.</h1>
-    <p>The official recorded walkthrough of Zyro Client, a Minecraft launcher built with Rust and a native interface.</p>
+    <div class="watch-kicker"><span class="watch-dot"></span> Zyro creator network / video hub</div>
+    <h1>Watch what<br>moves Zyro.</h1>
+    <p>Product updates, walkthroughs, experiments and community highlights from approved Zyro channels. The feed updates automatically. Every video must carry the exact <strong>#zyro-client</strong> hashtag to make the cut.</p>
   </div>
-  <video class="watch-player" controls playsinline preload="metadata" poster="/assets/brand/banner-16x9.jpg" aria-label="Zyro Client official video walkthrough">
-    <source src="/assets/proof/walkthrough.mp4" type="video/mp4">
-    Your browser does not support HTML video. <a href="/assets/proof/walkthrough.mp4">Open the video file.</a>
-  </video>
-  <p class="watch-caption">This recording demonstrates the Zyro Client interface using sample instances and an animated cursor. The game launch and Minecraft window shown at the end are simulated for the video. Screens and feature availability may differ between beta builds.</p>
-  <div class="watch-actions">
+  <section class="watch-feature" aria-label="Featured video">
+    <div class="watch-screen" id="watch-player"><div class="watch-empty">Loading the Zyro Watch feed…</div></div>
+    <div class="watch-feature-copy">
+      <span class="watch-pill">Now playing</span>
+      <h2 id="watch-title">Finding the latest Zyro videos</h2>
+      <p id="watch-description">Only hashtag-approved uploads from trusted channels appear here.</p>
+      <a class="text-link" id="watch-youtube" href="https://www.youtube.com/@buildwithaniket" target="_blank" rel="noopener noreferrer">Visit source channel ↗</a>
+    </div>
+  </section>
+  <section aria-labelledby="watch-feed-title">
+    <div class="watch-feed-head">
+      <div><div class="section-index">01 / Approved uploads</div><h2 id="watch-feed-title">The latest drops.</h2></div>
+      <p id="watch-count">Checking approved channels…</p>
+    </div>
+    <div class="watch-grid" id="watch-grid" aria-live="polite"></div>
+    <div class="watch-status" id="watch-status" hidden></div>
+  </section>
+  <p class="watch-note">Publishing rule: approved channels only, plus the exact hashtag <code>#zyro-client</code> in the video title or description. Matching is case-insensitive. Videos are embedded from YouTube; Zyro does not re-host the video files.</p>
+  <div class="watch-actions" style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;margin-top:2rem">
     <a class="button primary" href="/downloads/">Download the beta ↓</a>
     <a class="text-link" href="/2.0/">Explore the 2.0 preview →</a>
     <a class="text-link" href="/">Back to Zyro Client →</a>
   </div>
 </main>
-<footer><div class="wrap"><div class="footer-top"><div><a class="brand" href="/"><img src="/assets/zyro-mark-sm.png" alt=""><span>ZYRO<small>CLIENT</small></span></a><p class="footer-copy">Built by <a href="https://github.com/buildwithbanerjee" rel="me">Aniket Banerjee</a>. Engineered in Rust.</p></div><div class="footer-links"><a href="/">Home</a><a href="/downloads/">Downloads</a><a href="/roadmap/">Roadmap &amp; changelog</a><a href="/faq/">FAQ</a><a href="/community/">Community</a><a href="/media/">Media kit</a><a href="/watch/">Video walkthrough</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></div><div class="copyright"><span>© 2026 Zyro Client. All rights reserved.</span><span>Independent project. Mojang and Microsoft are separate rights holders.</span></div></div></footer>
+<footer><div class="wrap"><div class="footer-top"><div><a class="brand" href="/"><img src="/assets/zyro-mark-sm.png" alt=""><span>ZYRO<small>CLIENT</small></span></a><p class="footer-copy">Built by <a href="https://github.com/buildwithbanerjee" rel="me">Aniket Banerjee</a>. Engineered in Rust.</p></div><div class="footer-links"><a href="/">Home</a><a href="/downloads/">Downloads</a><a href="/roadmap/">Roadmap &amp; changelog</a><a href="/faq/">FAQ</a><a href="/community/">Community</a><a href="/media/">Media kit</a><a href="/watch/">Watch</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></div><div class="copyright"><span>© 2026 Zyro Client. All rights reserved.</span><span>Independent project. Mojang and Microsoft are separate rights holders.</span></div></div></footer>
+<script>
+(() => {
+ const API = "https://zyro-watch-feed.aniketbanerjee12233.workers.dev/videos";
+ const grid = document.getElementById("watch-grid");
+ const status = document.getElementById("watch-status");
+ const player = document.getElementById("watch-player");
+ const title = document.getElementById("watch-title");
+ const description = document.getElementById("watch-description");
+ const youtube = document.getElementById("watch-youtube");
+ const count = document.getElementById("watch-count");
+ const date = value => { if(!value) return "Recently published"; const d=new Date(value); return Number.isNaN(d.getTime())?"Recently published":d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}); };
+ function select(video,button) {
+  player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.video_id)+'?autoplay=1&rel=0" title="'+escapeHtml(video.title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  title.textContent=video.title; description.textContent=(video.channel_name||"Approved channel")+" · "+date(video.published_at);
+  youtube.href="https://www.youtube.com/channel/"+encodeURIComponent(video.channel_id||"");
+  youtube.textContent="Watch on YouTube ↗";
+  grid.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===button?"true":"false"));
+ }
+ function escapeHtml(s) { return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+ function render(videos) {
+  count.textContent=videos.length+" approved video"+(videos.length===1?"":"s");
+  if(!videos.length) { status.hidden=false; status.textContent="No videos have passed the #zyro-client filter yet. When an approved channel publishes a matching upload, it will appear here automatically."; player.innerHTML='<div class="watch-empty"><div><strong>No featured video yet.</strong><br>Waiting for the next #zyro-client upload.</div></div>'; grid.innerHTML=""; return; }
+  status.hidden=true; grid.innerHTML="";
+  videos.forEach((video,index)=>{
+   const button=document.createElement("button"); button.type="button"; button.className="watch-card"; button.setAttribute("aria-pressed",index===0?"true":"false");
+   const img=document.createElement("img"); img.className="watch-thumb"; img.src=video.thumbnail_url; img.alt=""; img.loading="lazy";
+   const body=document.createElement("span"); body.className="watch-card-body";
+   const t=document.createElement("span"); t.className="watch-card-title"; t.textContent=video.title;
+   const meta=document.createElement("span"); meta.className="watch-card-meta";
+   const channel=document.createElement("span"); channel.textContent=video.channel_name||"Approved channel";
+   const published=document.createElement("span"); published.textContent=date(video.published_at);
+   meta.append(channel,published); body.append(t,meta); button.append(img,body);
+   button.addEventListener("click",()=>select(video,button)); grid.append(button);
+   if(index===0) select(video,button);
+  });
+ }
+ fetch(API,{headers:{Accept:"application/json"}}).then(r=>{if(!r.ok) throw new Error("Feed request failed ("+r.status+")");return r.json();}).then(data=>render(data.videos||[])).catch(()=>{count.textContent="Feed temporarily unavailable";status.hidden=false;status.textContent="The video feed could not be reached right now. Please try again shortly.";player.innerHTML='<div class="watch-empty">The Zyro Watch feed is temporarily unavailable.</div>';});
+})();
+</script>
 <script src="/assets/site.js?v=zyro-dock-2" defer></script>
 <script src="/assets/v2.js?v=zyro-2-beta-1" defer></script>
 </body>
