@@ -1,18 +1,18 @@
 {
-  "version": "0.3.0-alpha.4",
+  "version": "2.0.0-beta",
   "packages": [
     {
       "name": "Windows beta installer",
       "platform": "Windows 10/11 x64",
       "file": "ZyroClient-Windows-x64-Setup.exe",
-      "size": "6.5 MB",
+      "size": "7.1 MB",
       "url": "https://zyro-client.pages.dev/download/windows"
     },
     {
       "name": "Linux AppImage beta",
       "platform": "Linux x86_64",
       "file": "ZyroClient.AppImage",
-      "size": "9.3 MB",
+      "size": "10.2 MB",
       "url": "https://zyro-client.pages.dev/download/appimage"
     },
     {
@@ -52,7 +52,7 @@
     "reportBug": "Use the feedback form to share your OS, what happened and relevant logs. Remove passwords and tokens first.",
     "safety": "The build is an alpha test release. Back up Minecraft instances and worlds before testing. A matching SHA-256 checksum confirms file integrity only; vulnerability status requires a separate security review.",
     "requirements": "Windows 10/11 x64 and Linux x86_64 packages are published. Distribution-specific compatibility and minimum hardware requirements are still being validated.",
-    "size": "Windows installer: 6.5 MB. Linux AppImage: 9.3 MB. All four package formats are listed on Downloads.",
+    "size": "Windows installer: 7.1 MB. Linux AppImage: 10.2 MB. All four package formats are listed on Downloads.",
     "download": "Yes. Four public beta packages are available: Windows installer, Linux AppImage, Debian package and Arch package.",
     "fallback": "I can answer from Zyro's published docs only. This question is outside the knowledge base.",
     "unavailable": "Zyro documentation is unavailable. Ask the community."

@@ -2,17 +2,17 @@
   "screenshots": [
     {
       "key": "launch-screen",
-      "src": "/assets/proof/launch-screen.png",
+      "src": "/assets/proof/launch-screen.webp",
       "alt": "The Play page in Zyro Client 2.0-beta"
     },
     {
       "key": "instance-list",
-      "src": "/assets/proof/instance-list.png",
+      "src": "/assets/proof/instance-list.webp",
       "alt": "The instance grid in Zyro Client 2.0-beta"
     },
     {
       "key": "settings",
-      "src": "/assets/proof/settings.png",
+      "src": "/assets/proof/settings.webp",
       "alt": "The Settings page in Zyro Client 2.0-beta"
     }
   ],
