@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0-beta",
+  "version": "2.1.2-beta",
   "packages": [
     {
       "name": "Windows beta installer",
@@ -30,7 +30,7 @@
   ],
   "checksums": "https://zyro-client.pages.dev/api/latest",
   "requirements": "Windows 10/11 x64 and Linux x86_64 packages are published. Distribution-specific compatibility and minimum hardware requirements are still being validated.",
-  "knownIssues": "The build is an alpha test release. Back up Minecraft instances and worlds before testing. A matching SHA-256 checksum confirms file integrity only; vulnerability status requires a separate security review.",
+  "knownIssues": "The build is an public beta. Back up Minecraft instances and worlds before testing. A matching SHA-256 checksum confirms file integrity only; vulnerability status requires a separate security review.",
   "roadmap": "Compatibility and performance validation and tester feedback are in progress. Verified feature details and stable-release readiness are next.",
   "faq": "Zyro is a Minecraft launcher written in Rust with a native interface. Current public beta packages are for Windows and Linux.",
   "comparison": "Zyro's differentiator is its Rust-based application core and native-interface approach. Prism, MultiMC, Modrinth App and ATLauncher are established alternatives with mature workflows. Zyro has no verified performance comparison and the current feature matrix is still being confirmed.",
@@ -50,11 +50,13 @@
     "checksum": "The /api/latest endpoint lists the current release SHA-256 hashes. For a version-pinned download, compare /download/<os>/<version>/sha256 with your downloaded file using sha256sum.",
     "linuxCompatibility": "Windows 10/11 x64 and Linux x86_64 packages are published. Distribution-specific compatibility and minimum hardware requirements are still being validated.",
     "reportBug": "Use the feedback form to share your OS, what happened and relevant logs. Remove passwords and tokens first.",
-    "safety": "The build is an alpha test release. Back up Minecraft instances and worlds before testing. A matching SHA-256 checksum confirms file integrity only; vulnerability status requires a separate security review.",
+    "safety": "The build is an public beta. Back up Minecraft instances and worlds before testing. A matching SHA-256 checksum confirms file integrity only; vulnerability status requires a separate security review.",
     "requirements": "Windows 10/11 x64 and Linux x86_64 packages are published. Distribution-specific compatibility and minimum hardware requirements are still being validated.",
     "size": "Windows installer: 7.1 MB. Linux AppImage: 10.2 MB. All four package formats are listed on Downloads.",
     "download": "Yes. Four public beta packages are available: Windows installer, Linux AppImage, Debian package and Arch package.",
     "fallback": "I can answer from Zyro's published docs only. This question is outside the knowledge base.",
-    "unavailable": "Zyro documentation is unavailable. Ask the community."
+    "unavailable": "Zyro documentation is unavailable. Ask the community.",
+    "contact": "Fastest help is the Discord (https://discord.gg/C6Zd6HZ4ma). Email and private security reports: see https://zyro-client.pages.dev/contact/.",
+    "smartscreen": "The Windows beta installer is not code-signed yet, so Windows SmartScreen may warn about it. Check the SHA-256 checksum against /api/latest, then choose More info, then Run anyway."
   }
 }

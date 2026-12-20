@@ -1,8 +1,15 @@
 {
   "version": 1,
-  "include": [
-    "/api/*",
-    "/download/*"
-  ],
-  "exclude": []
+  "include": ["/*"],
+  "exclude": [
+    "/assets/*",
+    "/data/*",
+    "/downloads/2.0-beta/*",
+    "/favicon.ico",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/site.webmanifest",
+    "/llms.txt",
+    "/install.sh"
+  ]
 }
