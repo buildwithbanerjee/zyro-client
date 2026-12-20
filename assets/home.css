@@ -76,3 +76,13 @@
 .play-band .hero-actions{justify-content:center}
 .play-band .button.primary{padding:16px 30px;font-size:16px}
 .play-band small{display:block;margin-top:14px;color:#7d90a5;font-size:12.5px}
+
+/* ===== Homepage section nav (Features / Tour / FAQ) ===== */
+#features,#tour,#home-faq,#proof{scroll-margin-top:84px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+header .navlinks .nav-sep{position:relative;z-index:1;width:1px;height:18px;margin:0 4px;background:rgba(157,190,220,.22)}
+header .navlinks a[data-section].is-active{color:#fff}
+.mnav-sections{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.mnav-sections span{width:100%;font:700 10.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7d90a5}
+header .mobile-nav .mnav-sections a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid rgba(0,201,242,.3);border-top:1px solid rgba(0,201,242,.3);border-radius:999px;background:rgba(0,201,242,.08);color:#eaf6ff;font:700 13.5px Inter,sans-serif}
+header .mobile-nav .mnav-sections a.is-active{background:linear-gradient(110deg,rgba(0,201,242,.3),rgba(8,123,255,.25));border-color:#00c9f2}
