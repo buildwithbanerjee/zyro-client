@@ -9,8 +9,8 @@
 <meta name="author" content="Aniket Banerjee">
 <title>Zyro Watch | Official Video Hub</title>
 <link rel="canonical" href="https://zyro-client.pages.dev/watch/">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/app-icon-32.png">
-<link rel="stylesheet" href="/assets/style.css?v=zyro-dock-2">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/app-icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/app-icon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/app-icon-64.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/app-icon-192.png">
+<link rel="stylesheet" href="/assets/style.css?v=zyro-dock-3">
 <link rel="stylesheet" href="/assets/v2.css?v=zyro-2-beta-1">
 <meta property="og:site_name" content="Zyro Client">
 <meta property="og:type" content="website">
@@ -34,7 +34,7 @@
 @media(max-width:800px){.watch-feature{grid-template-columns:1fr}.watch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.watch-grid{grid-template-columns:1fr}.watch-feed-head{display:block}}
 </style>
-</head>
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta property="og:locale" content="en_US"><meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Zyro Client, a lightweight Minecraft launcher engineered in Rust"><meta name="twitter:image:alt" content="Zyro Client, a lightweight Minecraft launcher engineered in Rust"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
@@ -80,7 +80,7 @@
     <a class="text-link" href="/">Back to Zyro Client →</a>
   </div>
 </main>
-<footer><div class="wrap"><div class="footer-top"><div><a class="brand" href="/"><img src="/assets/zyro-mark-sm.png" alt=""><span>ZYRO<small>CLIENT</small></span></a><p class="footer-copy">Built by <a href="https://github.com/buildwithbanerjee" rel="me">Aniket Banerjee</a>. Engineered in Rust.</p></div><div class="footer-links"><a href="/">Home</a><a href="/downloads/">Downloads</a><a href="/roadmap/">Roadmap &amp; changelog</a><a href="/faq/">FAQ</a><a href="/community/">Community</a><a href="/media/">Media kit</a><a href="/watch/">Watch</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></div><div class="copyright"><span>© 2026 Zyro Client. All rights reserved.</span><span>Independent project. Mojang and Microsoft are separate rights holders.</span></div></div></footer>
+<footer><div class="wrap"><div class="footer-top"><div><a class="brand" href="/"><img src="/assets/zyro-mark-sm.png" alt=""><span>ZYRO<small>CLIENT</small></span></a><p class="footer-copy">Built by <a href="https://github.com/buildwithbanerjee" rel="me">Aniket Banerjee</a>. Engineered in Rust.</p></div><div class="footer-links"><a href="/">Home</a><a href="/downloads/">Downloads</a><a href="/roadmap/">Roadmap &amp; changelog</a><a href="/faq/">FAQ</a><a href="/community/">Community</a><a href="/media/">Media kit</a><a href="/watch/">Watch</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div></div><div class="copyright"><span>© 2026 Zyro Client. All rights reserved.</span><span>Independent project. Mojang and Microsoft are separate rights holders.</span></div></div></footer>
 <script>
 (() => {
  const API = "https://zyro-watch-feed.aniketbanerjee12233.workers.dev/videos";
@@ -106,7 +106,7 @@
   status.hidden=true; grid.innerHTML="";
   videos.forEach((video,index)=>{
    const button=document.createElement("button"); button.type="button"; button.className="watch-card"; button.setAttribute("aria-pressed",index===0?"true":"false");
-   const img=document.createElement("img"); img.className="watch-thumb"; img.src=video.thumbnail_url; img.alt=""; img.loading="lazy";
+   const img=document.createElement("img"); img.className="watch-thumb"; img.src=video.thumbnail_url; img.alt=video.title?("Thumbnail: "+video.title):"Zyro Watch video thumbnail"; img.loading="lazy"; img.decoding="async";
    const body=document.createElement("span"); body.className="watch-card-body";
    const t=document.createElement("span"); t.className="watch-card-title"; t.textContent=video.title;
    const meta=document.createElement("span"); meta.className="watch-card-meta";
@@ -120,7 +120,7 @@
  fetch(API,{headers:{Accept:"application/json"}}).then(r=>{if(!r.ok) throw new Error("Feed request failed ("+r.status+")");return r.json();}).then(data=>render(data.videos||[])).catch(()=>{count.textContent="Feed temporarily unavailable";status.hidden=false;status.textContent="The video feed could not be reached right now. Please try again shortly.";player.innerHTML='<div class="watch-empty">The Zyro Watch feed is temporarily unavailable.</div>';});
 })();
 </script>
-<script src="/assets/site.js?v=zyro-dock-2" defer></script>
+<script src="/assets/site.js?v=zyro-dock-3" defer></script>
 <script src="/assets/v2.js?v=zyro-2-beta-1" defer></script>
 </body>
 </html>
