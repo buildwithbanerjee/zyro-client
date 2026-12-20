@@ -21,7 +21,7 @@
 - Category: Minecraft launcher
 - Implementation: Rust
 - Interface: Native interface
-- Current public beta shown on the website: 2.0.0-beta
+- Current public beta shown on the website: 2.1.2-beta
 - Listed platforms: Windows 10/11 x64 and Linux x86_64
 - Listed Linux package formats: AppImage, Debian and Arch
 - Official downloads page: https://zyro-client.pages.dev/downloads/
