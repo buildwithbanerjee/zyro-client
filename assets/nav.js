@@ -18,7 +18,8 @@
   const links = $('.navlinks'), glider = $('.nav-glider');
   if (links && glider) {
     const place = a => { if (!a) { glider.style.opacity = '0'; return; } const lr = links.getBoundingClientRect(), r = a.getBoundingClientRect(); glider.style.opacity = '1'; glider.style.width = r.width + 'px'; glider.style.transform = `translateX(${r.left - lr.left}px)`; };
-    const current = () => $('a[aria-current="page"]', links);
+    const current = () => $('a[data-section].is-active', links) || $('a[aria-current="page"]', links);
+    links._place = () => place(current());
     requestAnimationFrame(() => { links.classList.add('no-anim'); place(current()); requestAnimationFrame(() => links.classList.remove('no-anim')); });
     $$('a', links).forEach(a => { a.addEventListener('mouseenter', () => place(a)); a.addEventListener('focus', () => place(a)); });
     links.addEventListener('mouseleave', () => place(current()));
@@ -28,7 +29,6 @@
   const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // ---- mobile menu ----
   const menu = $('.menu'), mobile = $('.mobile-nav');
   let menuT; const setMenu = v => { if (!menu || !mobile) return; clearTimeout(menuT); mobile.classList.toggle('open', v); menu.setAttribute('aria-expanded', String(v)); menu.setAttribute('aria-label', v ? 'Close menu' : 'Open menu'); if (v) document.documentElement.classList.add('menu-open'); else menuT = setTimeout(() => document.documentElement.classList.remove('menu-open'), 260); };
   if (menu && mobile) {
@@ -36,6 +36,43 @@
     $$('a', mobile).forEach(a => a.addEventListener('click', () => setMenu(false)));
     addEventListener('keydown', e => { if (e.key === 'Escape' && mobile.classList.contains('open')) { setMenu(false); menu.focus(); } });
     matchMedia('(min-width: 1021px)').addEventListener?.('change', e => e.matches && setMenu(false));
+  }
+
+  // ---- homepage section links (Features / Tour / FAQ): scroll-spy + smooth jump ----
+  const sectionLinks = $$('a[data-section]');
+  if (sectionLinks.length) {
+    const ids = [...new Set(sectionLinks.map(a => a.dataset.section))];
+    const targets = ids.map(id => document.getElementById(id)).filter(Boolean);
+    let activeId = null;
+    const setActive = id => {
+      if (id === activeId) return; activeId = id;
+      sectionLinks.forEach(a => { const on = a.dataset.section === id; a.classList.toggle('is-active', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      const home = $('.navlinks a[data-route="/"]'); if (home) { if (id) home.removeAttribute('aria-current'); else home.setAttribute('aria-current', 'page'); }
+      if (links && links._place) links._place();
+    };
+    const spy = () => {
+      const line = (header.getBoundingClientRect().bottom || 72) + innerHeight * 0.25;
+      let id = null;
+      for (const t of targets) { const r = t.getBoundingClientRect(); if (r.top <= line && r.bottom > line) id = t.id; }
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) { const last = targets[targets.length - 1]; if (last && last.getBoundingClientRect().top < innerHeight) id = last.id; }
+      setActive(id);
+    };
+    let ticking = false;
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; spy(); }); } }, { passive: true });
+    addEventListener('resize', spy, { passive: true });
+    spy();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    sectionLinks.forEach(a => a.addEventListener('click', e => {
+      const t = document.getElementById(a.dataset.section); if (!t) return;
+      e.preventDefault();
+      if (typeof setMenu === 'function') { setMenu(false); document.documentElement.classList.remove('menu-open'); }
+      requestAnimationFrame(() => {
+        t.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+        history.replaceState(null, '', '#' + t.id);
+        setActive(t.id);
+        t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+      });
+    }));
   }
 
   // ---- command palette ----
