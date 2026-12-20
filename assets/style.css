@@ -572,3 +572,19 @@ body.sticky-on #zx-ai{bottom:92px}
  .zx-expand{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.zx-orb,.zx-orb>i,.zx-dots i,.zx-caret{animation:none!important}.zx-panel,.zx-launch{transition:none!important}}
+
+/* ================= 2026-12-20b: nav fixes ================= */
+/* backdrop-filter on <header> turned it into the containing block for the fixed mobile menu,
+   squashing the menu into a 47px strip behind the page. The blur now lives on a pseudo-element. */
+header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:transparent!important;isolation:isolate}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(5,7,11,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .25s;pointer-events:none}
+header.is-scrolled::before{background:rgba(4,7,12,.95)}
+html.menu-open header{z-index:100}
+html.menu-open header::before{background:rgba(3,5,10,.99)}
+html.menu-open #zx-ai,html.menu-open .sticky-cta{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:1020px){
+ header .mobile-nav{top:68px;height:calc(100dvh - 68px);bottom:auto;overscroll-behavior:contain;z-index:101}
+}
+/* FAQ grid sized its column to the longest answer (722px), forcing phones to zoom out */
+.faq{grid-template-columns:minmax(0,1fr)!important}
+.faq details,.faq summary,.faq p{min-width:0;overflow-wrap:anywhere}
