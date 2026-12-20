@@ -94,7 +94,31 @@
     s.innerHTML = '<span>Sources</span>' + sources.map(x => `<a href="${esc(x.page)}">${esc(PAGE_NAMES[x.page] || x.title || x.page)}</a>`).join('');
     el.append(s);
   }
-  function render() { body.querySelectorAll('.zx-msg').forEach(x => x.remove()); empty.hidden = history.length > 0; history.forEach(m => bubble(m.role, m.content, { sources: m.sources })); }
+  function render() { body.querySelectorAll('.zx-msg').forEach(x => x.remove()); empty.hidden = history.length > 0; history.forEach((m, i) => { const el = bubble(m.role, m.content, { sources: m.sources }); if (m.role === 'assistant') addRate(el, i); }); }
+
+  // ---- thumbs up / down, logged to D1 so unanswered or wrong answers can be fixed ----
+  const ICON_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 2-1.6l1.3-6A2 2 0 0 0 18.5 10H14V6.5A2.5 2.5 0 0 0 11.5 4L10 11v9z"/></svg>';
+  const ICON_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 13V4h3v9h-3zm-3-9H6.8a2 2 0 0 0-2 1.6l-1.3 6A2 2 0 0 0 5.5 14H10v3.5a2.5 2.5 0 0 0 2.5 2.5L14 13V4z"/></svg>';
+  function addRate(el, idx) {
+    const m = history[idx]; if (!m || !m.content || m.content === '_Stopped._') return;
+    let q = ''; for (let i = idx - 1; i >= 0; i--) if (history[i].role === 'user') { q = history[i].content; break; }
+    if (!q) return;
+    const bar = document.createElement('div'); bar.className = 'zx-rate';
+    const done = r => { bar.innerHTML = `<span class="zx-rate-done">${r === 'up' ? 'Thanks! Glad it helped.' : 'Thanks. This helps fix the answer.'}</span>`; };
+    if (m.rated) { done(m.rated); el.append(bar); return; }
+    bar.innerHTML = `<span>Helpful?</span><button type="button" class="zx-thumb" data-r="up" aria-label="Helpful">${ICON_UP}</button><button type="button" class="zx-thumb" data-r="down" aria-label="Not helpful">${ICON_DOWN}</button>`;
+    const send = (rating, reason) => {
+      m.rated = rating; save(); done(rating);
+      fetch('/api/ai-feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ rating, reason, question: q, answer: m.content, page, sources: (m.sources || []).map(s => s.page), offline: !!m.offline }) }).catch(() => {});
+    };
+    bar.addEventListener('click', e => {
+      const t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.r === 'up') return send('up');
+      if (t.dataset.r === 'down') { bar.innerHTML = '<span>What was wrong?</span>' + [['wrong', 'Wrong'], ['unanswered', "Didn't answer"], ['outdated', 'Out of date'], ['unclear', 'Unclear']].map(([k, l]) => `<button type="button" class="zx-reason" data-reason="${k}">${l}</button>`).join('') + '<button type="button" class="zx-reason zx-skip" data-reason="">Skip</button>'; return; }
+      if ('reason' in t.dataset) send('down', t.dataset.reason || null);
+    });
+    el.append(bar);
+  }
 
   body.addEventListener('click', async e => {
     const c = e.target.closest('.zx-copy'); if (c) { try { await navigator.clipboard.writeText(c.nextElementSibling.textContent); c.textContent = 'Copied ✓'; } catch { c.textContent = 'Select to copy'; } setTimeout(() => c.textContent = 'Copy', 1800); return; }
@@ -156,7 +180,8 @@
     mdEl.innerHTML = md(text);
     if (sources.length) sourcesFor(el, sources);
     if (usedLocal) { const n = document.createElement('p'); n.className = 'zx-note'; n.innerHTML = 'Offline answer · <button type="button" data-zx-retry>Retry with AI</button>'; el.append(n); }
-    history.push({ role: 'assistant', content: text, sources }); save();
+    history.push({ role: 'assistant', content: text, sources, offline: usedLocal }); save();
+    addRate(el, history.length - 1);
     setBusy(false); body.scrollTop = body.scrollHeight;
   }
 

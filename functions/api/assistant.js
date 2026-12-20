@@ -1,7 +1,9 @@
 // Zyro AI: answers questions about Zyro Client using the live website as its knowledge base.
 // Retrieval: every public page is read from static assets, split into sections and ranked (BM25)
 // against the question, so answers stay in sync with the site without a separate knowledge file.
-const PAGES = ['/', '/2.0/', '/downloads/', '/faq/', '/roadmap/', '/community/', '/contact/', '/privacy/', '/terms/', '/watch/', '/media/'];
+import { logUnanswered } from './ai-feedback.js';
+
+const PAGES = ['/', '/2.0/', '/downloads/', '/guides/', '/guides/install/', '/guides/import/', '/guides/mod-loaders/', '/guides/common-errors/', '/faq/', '/roadmap/', '/community/', '/contact/', '/privacy/', '/terms/', '/watch/', '/media/'];
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const FALLBACK_MODEL = '@cf/meta/llama-3.1-8b-instruct-fast';
 const STOP = new Set('a an and are as at be but by can do does for from has have how i if in is it its me my of on or so that the their there this to was what when where which who why will with you your zyro client'.split(' '));
@@ -131,8 +133,11 @@ ${context || '(no matching documentation found)'}`;
   (async () => {
     const w = writable.getWriter();
     await w.write(enc.encode(`data: ${JSON.stringify({ sources, version: release?.version || null })}\n\n`));
-    const r = stream.getReader();
-    try { for (;;) { const { done, value } = await r.read(); if (done) break; await w.write(value); } } catch {}
+    const r = stream.getReader(), dec = new TextDecoder(); let said = '';
+    try { for (;;) { const { done, value } = await r.read(); if (done) break; await w.write(value); if (said.length < 1500) said += dec.decode(value, { stream: true }); } } catch {}
+    const question = users.slice(-1)[0];
+    if (!picked.length) await logUnanswered(env, question, page, 'no_context');
+    else if (/not (?:sure|certain)|(?:don't|do not) (?:know|have (?:that|this|any) information)|isn't covered|not covered|no information (?:about|on)/i.test(said.replace(/"response":"|\\n|data: /g, ' '))) await logUnanswered(env, question, page, 'not_sure');
     try { await w.close(); } catch {}
   })();
   return new Response(readable, { headers: { 'content-type': 'text/event-stream; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });

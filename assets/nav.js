@@ -5,6 +5,12 @@
   const header = $('header');
   if (!header) return;
 
+  // ---- make sure every page has the Guides link (pages added in other PRs may predate it) ----
+  const dl = $('.navlinks a[data-route="/downloads/"]');
+  if (dl && !$('.navlinks a[data-route="/guides/"]')) { const g = document.createElement('a'); g.dataset.route = '/guides/'; g.href = '/guides/'; g.textContent = 'Guides'; dl.after(g); }
+  const mdl = $('.mnav-link[data-route="/downloads/"]');
+  if (mdl && !$('.mnav-link[data-route="/guides/"]')) { const g = document.createElement('a'); g.className = 'mnav-link'; g.dataset.route = '/guides/'; g.href = '/guides/'; g.innerHTML = '<b>04</b>Guides<small>Install, mods and fixes</small>'; mdl.after(g); $$('.mnav-link b').forEach((b, i) => b.textContent = String(i + 1).padStart(2, '0')); }
+
   // ---- current page (already set in HTML; this keeps it right on any page) ----
   $$('header a[data-route]').forEach(a => { const r = a.dataset.route; const on = r === '/' ? path === '/' : path.startsWith(r); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 
@@ -36,6 +42,11 @@
   const ITEMS = [
     { t: 'Home', d: 'Overview, screenshots and install', u: '/', k: 'start landing' },
     { t: '2.0 Preview', d: 'The redesigned launcher, feature by feature', u: '/2.0/', k: 'features new ui' },
+    { t: 'Guides', d: 'Install, import, mod loaders and common errors', u: '/guides/', k: 'help how to tutorial docs documentation' },
+    { t: 'Guide: Install Zyro', d: 'Windows, Linux and macOS step by step', u: '/guides/install/', k: 'setup smartscreen scoop appimage deb arch' },
+    { t: 'Guide: Move from Prism or CurseForge', d: 'Bring your mods, worlds and settings over', u: '/guides/import/', k: 'prism multimc curseforge migrate import modpack mrpack' },
+    { t: 'Guide: Fabric, Quilt, NeoForge and Forge', d: 'Pick a loader and add mods', u: '/guides/mod-loaders/', k: 'fabric forge quilt neoforge mods loader' },
+    { t: 'Guide: Common errors', d: 'Fixes for crashes and install problems', u: '/guides/common-errors/', k: 'error crash java memory fix problem' },
     { t: 'Downloads', d: 'Windows, Linux and macOS packages', u: '/downloads/', k: 'install exe appimage deb arch get' },
     { t: 'All packages', d: 'Every format with checksums', u: '/downloads/#all-packages', k: 'sha256 checksum verify files' },
     { t: 'macOS preview', d: 'Experimental .dmg build', u: '/downloads/#macos', k: 'mac apple dmg' },
