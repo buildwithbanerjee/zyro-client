@@ -1,0 +1,78 @@
+/* ===== Homepage v3 (2026-12-20): hero shot, feature trio, product tour, FAQ, final CTA ===== */
+.hero .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}
+.hero-checks{list-style:none;margin:18px 0 24px;padding:0;display:grid;gap:10px}
+.hero-checks li{display:flex;align-items:center;gap:10px;font-size:15.5px;color:#d7e3ee}
+.hero-checks svg{flex:none;width:18px;height:18px;fill:none;stroke:#00c9f2;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hero .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.hero .hero-actions .button{margin:0}
+.button.ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(157,190,220,.22);background:rgba(10,18,30,.6);color:#eaf0f7}
+.button.ghost:hover{border-color:rgba(0,201,242,.55)}
+.button.ghost svg{width:14px;height:14px;fill:currentColor}
+.hero-other{display:block;margin-top:10px;font-size:13px;color:#8fa3b8;text-decoration:underline;text-underline-offset:3px}
+.hero-other:hover{color:#fff}
+.hero-shot{position:relative;margin:0}
+.hero-shot .shot-frame{position:relative;border-radius:16px;padding:8px;border:1px solid rgba(0,201,242,.28);background:linear-gradient(160deg,rgba(0,201,242,.14),rgba(8,123,255,.05) 40%,rgba(6,10,18,.9));box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 80px rgba(0,201,242,.12);transform:perspective(1600px) rotateY(-6deg) rotateX(2deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hero-shot:hover .shot-frame{transform:perspective(1600px) rotateY(0) rotateX(0)}
+.hero-shot img{display:block;width:100%;height:auto;border-radius:10px}
+.hero-sticker{position:absolute;top:-18px;right:-10px;z-index:2;padding:8px 14px;border-radius:10px;background:linear-gradient(110deg,#00c9f2,#087bff);color:#00111d;font:italic 900 15px/1 "Exo 2",Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;transform:rotate(4deg);box-shadow:0 12px 30px rgba(0,201,242,.35)}
+.hero-sticker small{display:block;margin-top:3px;font:700 9.5px Inter,sans-serif;letter-spacing:.14em;opacity:.8}
+@media(max-width:980px){.hero .hero-grid{grid-template-columns:1fr;gap:40px}.hero-shot .shot-frame{transform:none}.hero-sticker{right:8px}}
+@media(prefers-reduced-motion:reduce){.hero-shot .shot-frame{transition:none}}
+
+/* feature trio */
+.features3{padding:72px 0 24px}
+.features3-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feature3{padding:28px 26px;border:1px solid rgba(157,190,220,.13);border-radius:18px;background:radial-gradient(120% 70% at 0 0,rgba(0,201,242,.08),transparent 60%),rgba(10,18,30,.55);transition:border-color .25s,transform .25s}
+.feature3:hover{border-color:rgba(0,201,242,.45);transform:translateY(-3px)}
+.feature3-ic{display:grid;place-items:center;width:52px;height:52px;margin-bottom:18px;border-radius:14px;background:linear-gradient(140deg,rgba(0,201,242,.22),rgba(8,123,255,.12));box-shadow:inset 0 0 0 1px rgba(0,201,242,.3)}
+.feature3-ic svg{width:26px;height:26px;fill:none;stroke:#5fe0ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feature3 h3{margin:0 0 8px;font-size:20px}
+.feature3 p{margin:0;color:#a9b8c8;line-height:1.65;font-size:14.5px}
+.feature3 ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;color:#cbd8e4}
+.feature3 li:before{content:"→ ";color:#00c9f2}
+@media(max-width:900px){.features3-grid{grid-template-columns:1fr}}
+
+/* product tour */
+.tour-head{text-align:center;max-width:760px;margin:0 auto 28px}
+.tour-head h2 span{color:#00c9f2}
+.tour-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 26px}
+.tour-tab{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:96px;padding:12px 14px;border:1px solid transparent;border-radius:14px;background:transparent;color:#8fa3b8;font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.tour-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tour-tab:hover{color:#fff}
+.tour-tab[aria-selected=true]{color:#fff;border-color:rgba(0,201,242,.4);background:linear-gradient(160deg,rgba(0,201,242,.16),rgba(8,123,255,.05))}
+.tour-stage{position:relative}
+.tour-window{position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(157,190,220,.16);background:#04070c;box-shadow:0 40px 110px rgba(0,0,0,.55)}
+.tour-track{display:flex;transition:transform .55s cubic-bezier(.2,.8,.2,1);touch-action:pan-y}
+.tour-slide{flex:0 0 100%;margin:0}
+.tour-slide img{display:block;width:100%;height:auto}
+.tour-arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:46px;height:46px;margin-top:-23px;border:1px solid rgba(157,190,220,.25);border-radius:50%;background:rgba(5,9,16,.85);color:#fff;cursor:pointer;backdrop-filter:blur(8px)}
+.tour-arrow:hover{border-color:#00c9f2}
+.tour-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tour-prev{left:-22px}.tour-next{right:-22px}
+.tour-caption{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start;max-width:1000px;margin:26px auto 0}
+.tour-caption h3{margin:0;font-size:15px;font-weight:500;color:#a9b8c8}
+.tour-caption h3 strong{display:block;margin-top:2px;font:italic 800 30px/1.15 "Exo 2",Inter,sans-serif;color:#fff}
+.tour-caption p{margin:0;color:#b8c7d6;line-height:1.7}
+.tour-dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.tour-dots i{width:8px;height:8px;border-radius:999px;background:rgba(157,190,220,.25);transition:width .3s,background .3s}
+.tour-dots i.on{width:26px;background:#00c9f2}
+@media(max-width:760px){.tour-tab{min-width:0;padding:10px;flex:1 1 30%}.tour-arrow{display:none}.tour-caption{grid-template-columns:1fr;gap:10px}.tour-caption h3 strong{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.tour-track{transition:none}}
+
+/* homepage FAQ */
+.home-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1040px;margin:28px auto 0}
+.home-faq{padding:22px 24px;border:1px solid rgba(157,190,220,.13);border-radius:14px;background:rgba(10,18,30,.55)}
+.home-faq h3{margin:0 0 8px;font-size:16.5px}
+.home-faq p{margin:0;color:#a9b8c8;line-height:1.65;font-size:14.5px}
+.home-faq a{color:#5fdcff;text-decoration:underline;text-underline-offset:3px}
+.home-faq-more{text-align:center;margin-top:22px}
+@media(max-width:760px){.home-faq-grid{grid-template-columns:1fr}}
+
+/* final CTA band */
+.play-band{position:relative;overflow:hidden;margin:40px 0 0;padding:84px 0;text-align:center;border-top:1px solid rgba(0,201,242,.2);background:radial-gradient(60% 120% at 50% 0,rgba(0,201,242,.18),transparent 70%),radial-gradient(40% 80% at 90% 100%,rgba(8,123,255,.14),transparent 70%),#04070c}
+.play-band h2{margin:0;font:italic 900 clamp(38px,6vw,72px)/1 "Exo 2",Inter,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.play-band h2 span{color:#00c9f2}
+.play-band p{margin:16px auto 28px;max-width:560px;color:#b8c7d6}
+.play-band .hero-actions{justify-content:center}
+.play-band .button.primary{padding:16px 30px;font-size:16px}
+.play-band small{display:block;margin-top:14px;color:#7d90a5;font-size:12.5px}
