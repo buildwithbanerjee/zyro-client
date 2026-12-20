@@ -588,3 +588,41 @@ html.menu-open #zx-ai,html.menu-open .sticky-cta{opacity:0!important;visibility:
 /* FAQ grid sized its column to the longest answer (722px), forcing phones to zoom out */
 .faq{grid-template-columns:minmax(0,1fr)!important}
 .faq details,.faq summary,.faq p{min-width:0;overflow-wrap:anywhere}
+
+/* ================= 2026-12-20c: Zyro AI ratings + Guides ================= */
+.zx-rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid rgba(157,190,220,.08);font-size:11.5px;color:#7d90a5}
+.zx-thumb{display:grid;place-items:center;width:28px;height:28px;border:1px solid rgba(157,190,220,.16);border-radius:8px;background:transparent;color:#9fb0c3;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.zx-thumb svg{width:15px;height:15px;fill:currentColor}
+.zx-thumb:hover{border-color:rgba(0,201,242,.55);color:#fff;background:rgba(0,201,242,.08)}
+.zx-reason{padding:4px 9px;border:1px solid rgba(157,190,220,.18);border-radius:999px;background:transparent;color:#cfdbe6;font:600 11px Inter,sans-serif;cursor:pointer}
+.zx-reason:hover{border-color:rgba(255,160,120,.6);color:#fff}
+.zx-skip{border-style:dashed;color:#8193a8}
+.zx-rate-done{color:#7fe0bf}
+.guides-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.guide-card{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid rgba(157,190,220,.14);border-radius:16px;background:rgba(10,18,30,.6);color:#e6eef6;transition:border-color .2s,transform .2s}
+.guide-card:hover{border-color:rgba(0,201,242,.5);transform:translateY(-2px)}
+.guide-card .num{font:700 11px Inter,sans-serif;letter-spacing:.14em;color:var(--cy)}
+.guide-card h2{margin:0;font-size:20px}.guide-card p{margin:0;color:#a9b6c8;line-height:1.6}
+.guide-card .go{margin-top:auto;color:#5fdcff;font-weight:700;font-size:13px}
+.guide-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+.guide-toc{position:sticky;top:96px;display:grid;gap:4px;padding:14px;border:1px solid rgba(157,190,220,.12);border-radius:14px;background:rgba(10,18,30,.5);font-size:13px}
+.guide-toc strong{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7d90a5;margin-bottom:4px}
+.guide-toc a{padding:5px 8px;border-radius:8px;color:#b8c7d6}.guide-toc a:hover{background:rgba(0,201,242,.08);color:#fff}
+.guide-body{max-width:760px;line-height:1.75;color:#d4e0ea;font-size:15.5px}
+.guide-body h2{margin:36px 0 10px;font-size:24px;color:#fff;scroll-margin-top:90px}
+.guide-body h2:first-child{margin-top:0}
+.guide-body h3{margin:24px 0 6px;font-size:17px;color:#fff}
+.guide-body ol,.guide-body ul{padding-left:22px}.guide-body li{margin:6px 0}
+.guide-body code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.07);overflow-wrap:anywhere}
+.guide-body pre{margin:12px 0;padding:14px;border:1px solid rgba(157,190,220,.14);border-radius:12px;background:#03070d;overflow:auto}
+.guide-body pre code{padding:0;background:none;font-size:12.5px;line-height:1.6;overflow-wrap:normal}
+.guide-body a{color:#5fdcff;text-decoration:underline;text-underline-offset:3px}
+.guide-note{margin:16px 0;padding:12px 16px;border-left:3px solid #00c9f2;border-radius:8px;background:rgba(0,201,242,.06);font-size:14.5px}
+.guide-note.warn{border-left-color:#ffc36b;background:rgba(255,195,107,.06)}
+.guide-err{margin:14px 0;padding:16px 18px;border:1px solid rgba(157,190,220,.14);border-radius:12px;background:rgba(10,18,30,.55)}
+.guide-err h3{margin:0 0 6px}.guide-err p{margin:6px 0}
+.guide-next{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;padding-top:20px;border-top:1px solid rgba(157,190,220,.12)}
+.guide-next .button{margin:0}
+@media(max-width:900px){.guide-layout{grid-template-columns:minmax(0,1fr);gap:20px}.guide-toc{position:static}.guides-grid{grid-template-columns:1fr}}
+header .mobile-nav .mnav-grid a.mnav-link:last-child:nth-child(odd){grid-column:1/-1}
+.guide-body,.guide-toc{min-width:0}.guide-body pre{max-width:100%}
