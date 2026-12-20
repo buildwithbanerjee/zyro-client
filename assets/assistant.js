@@ -8,7 +8,7 @@
     '/downloads/': ['Which file should I download?', 'Windows says the app is unsafe. Is it?', 'How do I verify the checksum?', 'How do I install on Arch?'],
     '/faq/': ['Is Zyro free?', 'Does it support Fabric and Forge?', 'How is it different from Prism Launcher?', 'Is Zyro open source?'],
     '/roadmap/': ['What changed in the latest beta?', 'What is coming next?', 'When is the stable release?', 'How can I help test?'],
-    '/community/': ['How do I report a bug?', 'Where do I find my logs?', 'How do I join the beta testers?', 'How do I contact the developer?'],
+    '/community/': ['How do I report a bug?', 'Where do I find my logs?', 'My game crashed. What do I do?', 'How do I contact the developer?'],
     default: ['Which download is right for me?', 'What can Zyro do right now?', 'Is it safe to install?', 'What is the latest version?']
   };
   const suggestions = SUGGEST[page] || SUGGEST.default;
@@ -175,7 +175,8 @@
   $('[data-zx-expand]').addEventListener('click', () => panel.classList.toggle('is-wide'));
   $('[data-zx-new]').addEventListener('click', () => { if (controller) controller.abort(); history = []; save(); render(); input.focus(); });
   stop.addEventListener('click', () => controller && controller.abort());
-  form.addEventListener('submit', e => { e.preventDefault(); const q = input.value; input.value = ''; grow(); ask(q); });
+  const looksLikeLog = t => t.length > 600 && /(---- Minecraft Crash Report ----|Exception|Caused by:|\n\s*at [\w$.]+\(|\[ERROR GAME-EXIT\]|A fatal error has been detected)/.test(t);
+  form.addEventListener('submit', e => { e.preventDefault(); const q = input.value; if (looksLikeLog(q)) { try { sessionStorage.setItem('zyro-crash-log', q); } catch {} location.href = '/crash-log/'; return; } input.value = ''; grow(); ask(q); });
   const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 140) + 'px'; };
   input.addEventListener('input', grow);
   input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
