@@ -24,7 +24,7 @@
 
   // ---- mobile menu ----
   const menu = $('.menu'), mobile = $('.mobile-nav');
-  const setMenu = v => { if (!menu || !mobile) return; mobile.classList.toggle('open', v); menu.setAttribute('aria-expanded', String(v)); menu.setAttribute('aria-label', v ? 'Close menu' : 'Open menu'); document.documentElement.classList.toggle('menu-open', v); };
+  let menuT; const setMenu = v => { if (!menu || !mobile) return; clearTimeout(menuT); mobile.classList.toggle('open', v); menu.setAttribute('aria-expanded', String(v)); menu.setAttribute('aria-label', v ? 'Close menu' : 'Open menu'); if (v) document.documentElement.classList.add('menu-open'); else menuT = setTimeout(() => document.documentElement.classList.remove('menu-open'), 260); };
   if (menu && mobile) {
     menu.addEventListener('click', () => setMenu(!mobile.classList.contains('open')));
     $$('a', mobile).forEach(a => a.addEventListener('click', () => setMenu(false)));
