@@ -43,6 +43,7 @@
     { t: 'FAQ', d: 'Answers to common questions', u: '/faq/', k: 'help questions' },
     { t: 'Community', d: 'Discord and beta testing', u: '/community/', k: 'discord testers' },
     { t: 'Report a bug', d: 'Send your OS, what happened and logs', u: '/community/#feedback', k: 'bug crash issue feedback logs error' },
+    { t: 'Crash log explainer', d: 'Paste a crash log and Zyro AI explains the fix', u: '/crash-log/', k: 'crash log error crashed exception fix mixin java' },
     { t: 'Zyro Watch', d: 'Videos from the creator network', u: '/watch/', k: 'video youtube' },
     { t: 'Screenshots', d: 'See the launcher in action', u: '/#proof', k: 'images proof pictures' },
     { t: 'Benchmarks', d: 'Measured performance', u: '/#benchmarks', k: 'performance speed ram' },
