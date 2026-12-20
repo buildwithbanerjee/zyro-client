@@ -1,0 +1,42 @@
+{
+  "_comment": "Seed history for the changelog. New versions appear automatically from the DOWNLOADS KV (win-<version> keys + meta-latest). Optional rich notes: KV key notes-<version> in DOWNLOADS, JSON {\"title\":\"...\",\"date\":\"YYYY-MM-DD\",\"summary\":\"...\",\"added\":[],\"changed\":[],\"fixed\":[]}.",
+  "releases": [
+    {
+      "version": "2.1.2-beta",
+      "date": "2026-12-19",
+      "channel": "beta",
+      "title": "Zyro Client 2.1.2-beta: the redesigned launcher",
+      "summary": "The redesigned launcher is the public beta for Windows and Linux (installer, AppImage, .deb and Arch package) with published SHA-256 checksums. An experimental macOS preview is available separately.",
+      "added": [
+        "New launcher interface built around instances, with artwork behind every page",
+        "Per-instance settings for memory, Java and extra flags, a Worlds tab with backups, recent worlds and servers, and starter skins",
+        "Real mod logos and stricter, instant results in Browse content; required mods like Fabric API install automatically",
+        "Microsoft sign-in uses Zyro Client's own app ID"
+      ],
+      "changed": [
+        "Accounts can be removed from Settings without a password",
+        "The log view updates as each line arrives",
+        "The Windows installer asks whether to install or update when Zyro is already installed"
+      ],
+      "fixed": [
+        "Windows: pressing Play no longer flashes command prompt windows, and launches start sooner",
+        "Game output no longer stops after a line that is not valid UTF-8",
+        "Microsoft sign-in: device-code polling and expiry, token refresh before launch, and the Xbox Live requests"
+      ]
+    },
+    {
+      "version": "2.0.0-beta",
+      "date": null,
+      "channel": "beta",
+      "title": "Zyro Client 2.0.0-beta",
+      "summary": "First 2.0 beta packages for Windows and Linux."
+    },
+    {
+      "version": "0.3.0-alpha.4",
+      "date": "2026-12-12",
+      "channel": "alpha",
+      "title": "Windows and Linux test packages",
+      "summary": "Public test packages in Windows installer, Linux AppImage, Debian package and Arch package formats, with SHA-256 checksums and installation instructions."
+    }
+  ]
+}

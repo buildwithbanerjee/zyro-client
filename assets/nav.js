@@ -40,6 +40,7 @@
     { t: 'All packages', d: 'Every format with checksums', u: '/downloads/#all-packages', k: 'sha256 checksum verify files' },
     { t: 'macOS preview', d: 'Experimental .dmg build', u: '/downloads/#macos', k: 'mac apple dmg' },
     { t: 'Roadmap & changelog', d: "What shipped and what's next", u: '/roadmap/', k: 'changelog release notes updates plan' },
+    { t: 'Changelog', d: 'Every release, updated automatically (RSS too)', u: '/changelog/', k: 'releases versions what is new rss updates notes' },
     { t: 'FAQ', d: 'Answers to common questions', u: '/faq/', k: 'help questions' },
     { t: 'Community', d: 'Discord and beta testing', u: '/community/', k: 'discord testers' },
     { t: 'Report a bug', d: 'Send your OS, what happened and logs', u: '/community/#feedback', k: 'bug crash issue feedback logs error' },
