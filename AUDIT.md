@@ -197,3 +197,30 @@ The following changes supersede the earlier open items where noted:
 - The repository changes are committed, but Cloudflare Pages deployment and a live browser pass could not be confirmed from this audit. Verify `/`, `/2.0/`, and `/downloads/` after the Pages deployment.
 - Visual QA at desktop and mobile widths, browser console checks, keyboard/focus testing, Lighthouse and direct download/checksum verification remain outstanding.
 - A 1200×630 product-specific social preview image and repeatable performance measurements remain owner-supplied items.
+
+
+## Launch checklist pass — 20 December 2026
+
+Checked the site against a 19-point "is this site real" checklist.
+
+| # | Item | Status |
+|---|------|--------|
+| 1 | Custom 404 page | Existed. Now uses the full nav, shows the requested path, suggests the closest route, links FAQ/Community/Contact and logs a `not_found` event. Removed the self-canonical. |
+| 2 | CTA above the fold | Existed. Hero button is now OS-aware (`data-os-download`) and goes straight to the right installer via `/thanks/`. |
+| 3 | Meta title per page | Existed on every page. |
+| 4 | Meta description per page | Existed. Rewrote the thin Privacy, Terms and Roadmap descriptions. |
+| 5 | Open Graph image | Existed. Added `og:image:width/height/type/alt`, `og:site_name`, `twitter:image` and `twitter:image:alt` where missing. |
+| 6 | Favicon set | Added `/favicon.ico` (16/32/48), 16 px and 192 px PNGs, a 180 px apple-touch icon and a maskable 512 px manifest icon. |
+| 7 | robots.txt | Existed. Now disallows `/api/`, `/download/` and `/thanks/`. |
+| 8 | sitemap.xml | Existed. Added `lastmod`, `priority` and `/contact/`. |
+| 9 | Alt text on every image | Content images already had alt text. Zyro Watch thumbnails now use the video title; homepage screenshots got width/height to stop layout shift. Logo images next to the wordmark stay `alt=""` (decorative). |
+| 10 | Mobile breakpoints | Existed (440-900 px breakpoints in style.css and v2.css). |
+| 11 | Sticky mobile CTA | Added. Appears under 760 px once the hero scrolls away, hides over the footer, skipped on Downloads/Thanks/404. |
+| 12 | Loading states | Feedback form now shows a spinner and "Sending report…"; copy buttons confirm then reset; Thanks page shows download progress. Watch and checksum checker already had them. |
+| 13 | Form error states | Feedback form validates per field with inline messages, `aria-invalid`, focus on the first error, server errors mapped back to fields, and a clear offline message. |
+| 14 | Thank-you page | Added `/thanks/` (noindex): download confirmation with install steps per platform, and a report-received state. |
+| 15 | Privacy policy page | Existed. Added a Cookies section and a contact email. |
+| 16 | Terms page | Existed. Added a Contact section. |
+| 17 | Cookie banner | Deliberately not added: the site sets no cookies (only a session-storage flag on /2.0/), so a banner would be noise. The Privacy page now says this. |
+| 18 | Analytics installed | Already live: Cloudflare Web Analytics (auto-injected by Pages) plus first-party page-view and download events in D1. |
+| 19 | Real contact address | Added `/contact/` (Discord, email, bug form, private security reports) and `contactPoint` structured data; footer Contact links now go there. |

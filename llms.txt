@@ -14,6 +14,7 @@
 - Media kit: https://zyro-client.pages.dev/media/
 - Privacy: https://zyro-client.pages.dev/privacy/
 - Terms: https://zyro-client.pages.dev/terms/
+- Contact: https://zyro-client.pages.dev/contact/
 
 ## Product facts
 - Product: Zyro Client
@@ -28,6 +29,7 @@
 ## Project and community
 - Source repository: https://github.com/buildwithbanerjee/zyro-client
 - Developer: Aniket Banerjee
+- Contact email: contact_aniket.banerjee@proton.me
 - Community: https://discord.gg/C6Zd6HZ4ma
 
 ## Accuracy notes
