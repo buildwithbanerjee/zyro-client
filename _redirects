@@ -8,8 +8,6 @@
 /architecture/* / 301
 /security / 301
 /security/* / 301
-/about / 301
-/about/* / 301
 /status /downloads/ 301
 /status/* /downloads/ 301
 /features/ / 301
@@ -17,5 +15,4 @@
 /platforms/ / 301
 /architecture/ / 301
 /security/ / 301
-/about/ / 301
 /status/ /downloads/ 301
